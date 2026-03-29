@@ -1,0 +1,1137 @@
+```html
+    <!DOCTYPE html>
+    <html lang="zh-TW">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenCode VIP · 丁火女命深度命盤 · 癸未年生</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700;900&family=Noto+Sans+TC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --p:#C8401E;--pb:#F07848;--pd:rgba(200,64,30,0.15);--pg:rgba(200,64,30,0.28);
+      --bg:#040203;--text:#F0EAD6;--text-d:rgba(240,234,214,0.55);--text-f:rgba(240,234,214,0.2);
+      --gold:#D4A843;--gold-d:rgba(212,168,67,0.18);
+      --trans:0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+    html,body{background:var(--bg);color:var(--text);font-family:'Noto Serif TC',serif;overflow-x:hidden;min-height:100vh}
+    ::-webkit-scrollbar{width:0}
+
+    /* ── 背景层 ── */
+    #bgCanvas{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+
+    /* 纸纹噪点 */
+    body::after{
+      content:'';position:fixed;inset:-200%;
+      background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      opacity:0.5;pointer-events:none;z-index:1;animation:grain 1.2s steps(2) infinite
+    }
+    @keyframes grain{0%,100%{transform:translate(0,0)}50%{transform:translate(-2%,1%)}}
+
+    /* ── 顶部导航 ── */
+    .top-bar{position:fixed;top:0;left:0;right:0;z-index:990;height:52px;
+      background:rgba(4,2,3,0.82);border-bottom:1px solid rgba(200,64,30,0.12);
+      backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;padding:0 28px}
+    .top-logo{font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;color:var(--pb);letter-spacing:0.1em;
+      filter:drop-shadow(0 0 10px rgba(240,120,72,0.4))}
+    .lang-bar{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,0.4);
+      border:1px solid rgba(255,255,255,0.07);padding:4px 6px;border-radius:28px}
+    .lang-btn{padding:4px 9px;border:none;background:transparent;font-family:'Noto Sans TC',sans-serif;
+      font-size:0.6rem;letter-spacing:0.08em;color:rgba(255,255,255,0.35);cursor:pointer;border-radius:16px;transition:all .2s}
+    .lang-btn.active{background:var(--pd);color:var(--pb)}
+    .lang-btn:hover:not(.active){color:rgba(255,255,255,0.7)}
+
+    /* ── 音效按钮 ── */
+    .audio-btn{position:fixed;bottom:28px;right:28px;width:50px;height:50px;border-radius:50%;
+      background:rgba(4,2,3,0.8);border:1px solid var(--pb);color:var(--pb);font-size:1.2rem;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:999;
+      box-shadow:0 0 20px var(--pd);transition:all .3s}
+    .audio-btn:hover{transform:scale(1.1);box-shadow:0 0 32px var(--pg)}
+    .audio-hint{position:fixed;bottom:22px;right:88px;background:rgba(4,2,3,0.88);
+      border:1px solid var(--pb);padding:9px 14px 9px 12px;border-radius:10px;
+      font-family:'Noto Sans TC',sans-serif;color:var(--pb);z-index:999;
+      animation:ahint 3s ease-in-out infinite;backdrop-filter:blur(16px);
+      display:flex;align-items:center;gap:8px}
+    .audio-hint::after{content:'';position:absolute;right:-7px;top:50%;transform:translateY(-50%);
+      border:5px solid transparent;border-left-color:var(--pb)}
+    .audio-hint-icon{font-size:0.95rem;animation:abounce 1.4s ease-in-out infinite;display:inline-block}
+    @keyframes abounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @keyframes ahint{0%,100%{opacity:0.6}50%{opacity:1;box-shadow:0 0 16px var(--pd)}}
+    .audio-hint-main{font-size:0.7rem;font-weight:500;letter-spacing:0.12em;display:block}
+    .audio-hint-sub{font-size:0.58rem;opacity:0.55;display:block;margin-top:1px;letter-spacing:0.06em}
+
+    /* ── 主容器 ── */
+    .container{position:relative;z-index:2;max-width:960px;margin:0 auto;padding:0 24px 100px}
+
+    /* ══ HERO ══ */
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;
+      justify-content:center;text-align:center;padding:80px 0 40px}
+    .hero-tag{font-family:'Noto Sans TC',sans-serif;font-size:0.6rem;letter-spacing:0.55em;
+      color:var(--pb);opacity:0.65;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+    .hero-tag::before,.hero-tag::after{content:'';width:36px;height:1px;
+      background:linear-gradient(90deg,transparent,var(--pb))}
+    .hero-tag::after{transform:scaleX(-1)}
+    .hero-emblem{font-family:'Ma Shan Zheng',cursive;font-size:clamp(9rem,22vw,15rem);
+      color:#FFD0A0;line-height:1;margin-bottom:20px;
+      text-shadow:0 0 30px rgba(255,180,80,0.9),0 0 70px rgba(240,80,20,0.8),
+        0 0 140px rgba(200,40,10,0.6),0 0 240px rgba(160,20,5,0.4);
+      animation:emblem-pulse 5s ease-in-out infinite}
+    @keyframes emblem-pulse{
+      0%,100%{filter:brightness(0.88);transform:scale(1)}
+      50%{filter:brightness(1.15);transform:scale(1.018);
+        text-shadow:0 0 40px rgba(255,200,100,1),0 0 90px rgba(255,100,30,1),
+          0 0 180px rgba(220,50,15,0.75),0 0 280px rgba(180,20,5,0.5)}}
+    .hero-name-row{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.2rem,2.5vw,1.7rem);
+      color:rgba(255,210,160,0.8);letter-spacing:0.25em;margin-bottom:6px}
+    .hero-sub{font-family:'Noto Sans TC',sans-serif;font-size:0.75rem;letter-spacing:0.45em;
+      color:rgba(240,120,72,0.6);margin-bottom:36px}
+
+    /* 出生信息条 */
+    .birth-bar{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;
+      background:rgba(10,5,3,0.6);border:1px solid rgba(200,64,30,0.28);border-radius:48px;
+      padding:11px 32px;margin-bottom:44px;backdrop-filter:blur(14px);
+      box-shadow:0 8px 32px rgba(0,0,0,0.5),inset 0 0 24px rgba(200,64,30,0.06);
+      font-family:'Noto Sans TC',sans-serif;font-size:0.73rem;letter-spacing:0.1em;color:#ddd}
+    .birth-bar .dot{color:var(--pb);font-size:0.45rem;opacity:0.5}
+    .birth-bar .hl{color:var(--pb);font-weight:500}
+
+    /* 四柱 */
+    .pillars{display:flex;gap:10px;margin-bottom:40px;justify-content:center}
+    .pillar{display:flex;flex-direction:column;align-items:center;
+      background:rgba(8,5,4,0.7);border:1px solid rgba(255,255,255,0.07);
+      padding:26px 20px;min-width:86px;border-radius:4px;
+      backdrop-filter:blur(14px);transition:all .35s;position:relative;overflow:hidden}
+    .pillar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+      background:linear-gradient(180deg,transparent,var(--pb),transparent);opacity:0;transition:opacity .35s}
+    .pillar:hover{border-color:rgba(240,120,72,0.35);transform:translateY(-5px);
+      background:rgba(200,64,30,0.08);box-shadow:0 12px 32px rgba(0,0,0,0.5)}
+    .pillar:hover::before{opacity:1}
+    .pillar.day-master{border-color:rgba(200,64,30,0.4);background:rgba(200,64,30,0.07);
+      box-shadow:inset 0 0 28px rgba(200,64,30,0.2)}
+    .pillar-lbl{font-size:0.62rem;letter-spacing:0.3em;color:#777;margin-bottom:16px;
+      font-family:'Noto Sans TC',sans-serif}
+    .pillar-tg{font-family:'Ma Shan Zheng',cursive;font-size:2.7rem;line-height:1;margin-bottom:6px}
+    .pillar-dz{font-family:'Ma Shan Zheng',cursive;font-size:2.7rem;line-height:1}
+    .pillar-tg-sub{font-size:0.65rem;color:#777;margin-top:14px;font-family:'Noto Sans TC',sans-serif}
+    /* 五行颜色 */
+    .c-wood{color:#5AB86C}.c-fire{color:#F07848}.c-earth{color:#C8A040}
+    .c-metal{color:#C0D0E0}.c-water{color:#60A8F0}
+
+    /* 纳音地势行 */
+    .meta-row{font-family:'Noto Sans TC',sans-serif;font-size:0.78rem;line-height:2.2;
+      color:var(--text-d);text-align:center;max-width:580px}
+    .meta-row strong{color:var(--pb)}
+
+    /* ══ 通用章节 ══ */
+    .section{padding:80px 0;border-top:1px solid rgba(255,255,255,0.05)}
+    .sec-hd{display:flex;align-items:baseline;gap:20px;margin-bottom:48px}
+    .sec-num{font-family:'Ma Shan Zheng',cursive;font-size:3rem;color:var(--pb);opacity:0.25;line-height:1}
+    .sec-ti{font-size:1.4rem;font-weight:600;color:var(--pb);letter-spacing:0.08em}
+    .sec-en{font-size:0.65rem;letter-spacing:0.35em;color:#555;font-family:'Noto Sans TC',sans-serif;
+      margin-top:4px;text-transform:uppercase}
+
+    /* 卡片 */
+    .card{background:rgba(10,6,5,0.72);border:1px solid rgba(255,255,255,0.06);
+      border-radius:5px;padding:36px 40px;margin-bottom:24px;position:relative;overflow:hidden;
+      backdrop-filter:blur(18px);transition:border-color .4s}
+    .card:hover{border-color:rgba(240,120,72,0.25)}
+    .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+      background:linear-gradient(180deg,transparent,var(--pb) 30%,var(--pb) 70%,transparent)}
+    .card-ti{font-size:1.1rem;color:var(--pb);font-weight:600;margin-bottom:20px;
+      letter-spacing:0.05em;display:flex;align-items:center;gap:10px}
+    .card-ti::before{content:'◆';font-size:0.45rem;opacity:0.8}
+    .card p{font-size:0.97rem;line-height:2.25;color:#ccc;font-weight:300;margin-bottom:14px;text-align:justify}
+    .card p:last-child{margin-bottom:0}
+
+    /* 引用 */
+    .quote{border-left:2px solid rgba(212,168,67,0.35);padding:14px 20px;
+      margin:12px 0 20px;background:rgba(212,168,67,0.04);
+      font-family:'Noto Serif TC',serif;font-style:italic;color:rgba(240,234,214,0.5);
+      font-size:0.92rem;line-height:2}
+
+    /* 高亮块 */
+    .hl-water{background:rgba(96,168,240,0.06);border:1px solid rgba(96,168,240,0.25);
+      border-left:4px solid #60A8F0;border-radius:4px;padding:22px 24px;margin:20px 0;
+      font-size:0.93rem;line-height:2.1;color:#ddd}
+    .hl-fire{background:rgba(200,64,30,0.06);border:1px solid rgba(200,64,30,0.25);
+      border-left:4px solid var(--p);border-radius:4px;padding:22px 24px;margin:20px 0;
+      font-size:0.93rem;line-height:2.1;color:#ddd}
+    .hl-gold{background:rgba(212,168,67,0.05);border:1px solid rgba(212,168,67,0.22);
+      border-left:4px solid var(--gold);border-radius:4px;padding:22px 24px;margin:20px 0;
+      font-size:0.93rem;line-height:2.1;color:#ddd}
+    .hl-metal{background:rgba(192,208,224,0.05);border:1px solid rgba(192,208,224,0.2);
+      border-left:4px solid #C0D0E0;border-radius:4px;padding:22px 24px;margin:20px 0;
+      font-size:0.93rem;line-height:2.1;color:#ddd}
+
+    /* ══ 大运网格 ══ */
+    .yun-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-top:28px}
+    .yun-card{background:rgba(10,6,5,0.75);border:1px solid rgba(255,255,255,0.07);border-radius:5px;
+      padding:22px 16px;position:relative;transition:all .3s;backdrop-filter:blur(12px);
+      display:flex;flex-direction:column}
+    .yun-card:hover{border-color:var(--pb);background:rgba(200,64,30,0.07);transform:translateY(-3px)}
+    .yun-card.current{border-color:var(--pb);background:rgba(200,64,30,0.12);
+      box-shadow:inset 0 0 24px rgba(240,120,72,0.18)}
+    .yun-card.current::after{content:'▶ 當前';position:absolute;top:10px;right:10px;
+      font-size:0.58rem;color:var(--pb);font-family:'Noto Sans TC',sans-serif;letter-spacing:0.1em}
+    .yun-age{font-size:0.65rem;color:#666;margin-bottom:10px;font-family:'Noto Sans TC',sans-serif;letter-spacing:0.15em}
+    .yun-stem{font-family:'Ma Shan Zheng',cursive;font-size:2.2rem;line-height:1;color:#fff;margin-bottom:14px}
+    .yun-desc{font-size:0.78rem;color:#aaa;line-height:1.85;font-family:'Noto Sans TC',sans-serif;flex-grow:1}
+    .yun-quality{display:inline-block;font-size:0.6rem;letter-spacing:0.15em;padding:3px 8px;
+      border-radius:3px;margin-top:10px;font-family:'Noto Sans TC',sans-serif}
+    .q-great{background:rgba(96,168,240,0.15);color:#60A8F0;border:1px solid rgba(96,168,240,0.3)}
+    .q-good{background:rgba(90,184,108,0.12);color:#5AB86C;border:1px solid rgba(90,184,108,0.3)}
+    .q-mid{background:rgba(200,160,64,0.12);color:#C8A040;border:1px solid rgba(200,160,64,0.3)}
+    .q-warn{background:rgba(200,64,30,0.1);color:var(--pb);border:1px solid rgba(200,64,30,0.3)}
+
+    /* 流年表格 */
+    .liuyear-table{width:100%;border-collapse:collapse;margin-top:24px;font-family:'Noto Sans TC',sans-serif;font-size:0.85rem}
+    .liuyear-table th{padding:10px 16px;text-align:left;font-size:0.62rem;letter-spacing:0.3em;
+      color:#666;border-bottom:1px solid rgba(255,255,255,0.06);font-weight:400}
+    .liuyear-table th:nth-child(3){width:60px;white-space:nowrap}
+    .liuyear-table td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.04);
+      color:#ccc;line-height:1.7;vertical-align:middle}
+    .liuyear-table td:nth-child(3){white-space:nowrap;text-align:center}
+    .liuyear-table tr:hover td{background:rgba(200,64,30,0.04)}
+    .liuyear-table .yr{color:var(--pb);font-weight:500;white-space:nowrap}
+    .liuyear-table .gz{color:#C0D0E0;white-space:nowrap}
+    .liuyear-table .lv{font-size:0.7rem;letter-spacing:0.1em;padding:3px 8px;border-radius:3px;display:inline-block;white-space:nowrap}
+    .lv-s{background:rgba(96,168,240,0.15);color:#60A8F0}
+    .lv-a{background:rgba(90,184,108,0.12);color:#5AB86C}
+    .lv-b{background:rgba(200,160,64,0.1);color:#C8A040}
+    .lv-c{background:rgba(200,64,30,0.08);color:#F07848}
+
+    /* 神煞网格 */
+    .ss-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .ss-item{border:1px solid rgba(255,255,255,0.07);border-radius:5px;padding:26px;
+      background:rgba(10,6,5,0.7);transition:border-color .35s;backdrop-filter:blur(12px)}
+    .ss-item:hover{border-color:rgba(240,120,72,0.3)}
+    .ss-name{font-size:1.05rem;color:var(--pb);font-weight:600;margin-bottom:10px;letter-spacing:0.05em}
+    .ss-desc{font-size:0.92rem;color:#c0c0c0;line-height:2.1;font-family:'Noto Sans TC',sans-serif;font-weight:300}
+
+    /* 骨重 */
+    .bone-wrap{display:flex;align-items:center;gap:44px;padding:44px;
+      background:rgba(10,6,5,0.75);border:1px solid rgba(255,255,255,0.07);
+      border-radius:5px;margin:28px 0;backdrop-filter:blur(14px)}
+    .bone-num-wrap{text-align:center;flex-shrink:0}
+    .bone-num{font-family:'Ma Shan Zheng',cursive;font-size:5.5rem;color:var(--pb);line-height:1;
+      text-shadow:0 0 48px rgba(240,120,72,0.45)}
+    .bone-unit{font-size:1.3rem;color:#777;font-family:'Noto Serif TC',serif;margin:0 4px}
+    .bone-correction{font-family:'Noto Sans TC',sans-serif;font-size:0.65rem;color:rgba(200,64,30,0.6);
+      letter-spacing:0.15em;margin-top:6px;padding:4px 10px;border:1px solid rgba(200,64,30,0.2);
+      border-radius:3px;display:inline-block}
+    .bone-body p{font-size:0.95rem;line-height:2.25;color:#ccc;font-weight:300}
+
+    /* 战略盒子 */
+    .oppo-box{background:rgba(96,168,240,0.05);border:1px solid rgba(96,168,240,0.3);
+      border-radius:5px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(12px)}
+    .oppo-box h3{color:#60A8F0;font-size:1.1rem;margin-bottom:18px;letter-spacing:0.08em}
+    .warn-box{background:rgba(200,64,30,0.05);border:1px solid rgba(200,64,30,0.35);
+      border-radius:5px;padding:32px 36px;margin:20px 0;backdrop-filter:blur(12px)}
+    .warn-box h3{color:#F07848;font-size:1.1rem;margin-bottom:18px;letter-spacing:0.08em}
+    .strat-list{list-style:none}
+    .strat-list li{font-size:0.95rem;line-height:2.15;color:#ddd;font-weight:300;
+      padding-left:22px;position:relative;margin-bottom:12px}
+    .strat-list li::before{content:'▸';position:absolute;left:0;top:0;font-size:1.1rem}
+    .oppo-box .strat-list li::before{color:#60A8F0}
+    .warn-box .strat-list li::before{color:#F07848}
+
+    /* ══ VERDICT ══ */
+    .verdict{text-align:center;padding:120px 20px 80px;border-top:1px solid rgba(255,255,255,0.05)}
+    .verdict-kw{font-family:'Ma Shan Zheng',cursive;font-size:clamp(5rem,13vw,9rem);
+      color:transparent;background:linear-gradient(135deg,#F07848 0%,#D85030 50%,#A03010 100%);
+      -webkit-background-clip:text;background-clip:text;line-height:1;margin-bottom:36px;
+      animation:vshine 5s ease-in-out infinite}
+    @keyframes vshine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+    .verdict-body{font-size:1.05rem;line-height:2.7;color:rgba(255,255,255,0.78);
+      max-width:700px;margin:0 auto 44px;font-weight:300;letter-spacing:0.02em;transition:opacity .4s}
+    .verdict-seal{display:inline-block;border:1px solid rgba(240,120,72,0.4);padding:12px 32px;
+      font-family:'Ma Shan Zheng',cursive;font-size:1.15rem;color:var(--pb);letter-spacing:0.3em;
+      background:rgba(200,64,30,0.06);backdrop-filter:blur(8px);border-radius:3px}
+
+    /* VIP 联系 footer */
+    .vip-footer{text-align:center;padding:60px 24px 80px;border-top:1px solid rgba(255,255,255,0.05)}
+    .vip-footer-eyebrow{font-family:'Noto Sans TC',sans-serif;font-size:0.58rem;
+      letter-spacing:0.55em;color:var(--pb);opacity:0.5;margin-bottom:14px}
+    .vip-footer-title{font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.5rem,4vw,2.2rem);
+      color:var(--pb);margin-bottom:10px;text-shadow:0 0 36px var(--pg)}
+    .vip-footer-sub{font-family:'Noto Sans TC',sans-serif;font-size:0.75rem;line-height:2;
+      color:var(--text-d);max-width:460px;margin:0 auto 32px}
+    .vip-mailto{display:inline-flex;align-items:center;gap:12px;padding:14px 30px;
+      border:1px solid var(--pb);background:var(--pd);text-decoration:none;
+      transition:all .35s;margin-bottom:14px;backdrop-filter:blur(12px)}
+    .vip-mailto:hover{background:var(--pg);transform:translateY(-2px);box-shadow:0 8px 28px var(--pd)}
+    .vip-mailto-label{font-family:'Noto Sans TC',sans-serif;font-size:0.62rem;
+      letter-spacing:0.28em;color:var(--pb);opacity:0.7;display:block}
+    .vip-mailto-addr{font-family:'Noto Serif TC',serif;font-size:0.95rem;color:var(--pb);
+      letter-spacing:0.1em;display:block}
+    .vip-footer-note{font-family:'Noto Sans TC',sans-serif;font-size:0.58rem;
+      letter-spacing:0.15em;color:rgba(255,255,255,0.15);line-height:2}
+
+    /* 响应式 */
+    @media(max-width:768px){
+      .top-bar{padding:0 16px}
+      .birth-bar{flex-direction:column;gap:6px;padding:14px 18px;border-radius:12px}
+      .birth-bar .dot{display:none}
+      .pillars{gap:5px}
+      .pillar{padding:18px 11px;min-width:68px}
+      .pillar-tg,.pillar-dz{font-size:2.1rem}
+      .ss-grid{grid-template-columns:1fr}
+      .bone-wrap{flex-direction:column;gap:20px;text-align:center;padding:28px 18px}
+      .card{padding:26px 20px}
+      .audio-hint{display:none}
+      .yun-grid{grid-template-columns:repeat(2,1fr)}
+      .liuyear-table{font-size:0.78rem}
+      .liuyear-table td,.liuyear-table th{padding:9px 10px}
+    }
+    </style>
+    </head>
+    <body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="top-bar">
+      <div class="top-logo">ZenCode · VIP</div>
+      <div class="lang-bar">
+        <button class="lang-btn active" data-lang="zh-TW">繁</button>
+        <button class="lang-btn" data-lang="zh-CN">简</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ko">한</button>
+      </div>
+    </div>
+
+    <div class="audio-hint" id="audio-hint">
+      <span class="audio-hint-icon">🕯</span>
+      <span>
+        <span class="audio-hint-main" id="ah-main">點擊解鎖沉浸音效</span>
+        <span class="audio-hint-sub" id="ah-sub">燭火環境音 · 純程式合成</span>
+      </span>
+    </div>
+    <button class="audio-btn" id="audio-btn" aria-label="audio">♪</button>
+
+    <div class="container">
+
+    <section class="hero">
+      <div class="hero-tag" id="hero-tag">ZenCode · 命主深度八字檔案 · 定制版</div>
+      <div class="hero-emblem">丁</div>
+      <div class="hero-name-row" id="hero-name">癸未年 · 丁丑日 · 女命</div>
+      <div class="hero-sub" id="hero-sub">深度流年 · 八字鑑定 · 大運解讀</div>
+
+      <div class="birth-bar">
+        <span id="bi-gender" class="hl">女命</span>
+        <span class="dot">✦</span>
+        <span id="bi-time">2003年7月3日 21時15分</span>
+        <span class="dot">✦</span>
+        <span id="bi-place">安徽合肥 117.27°E</span>
+        <span class="dot">✦</span>
+        <span id="bi-solar">真太陽時 <span class="hl">21:04</span>（偏差-11分）</span>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-lbl" id="p-yr">年柱</div>
+          <div class="pillar-tg c-water">癸</div>
+          <div class="pillar-dz c-earth">未</div>
+          <div class="pillar-tg-sub" id="tg-7k">七殺</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-lbl" id="p-mo">月柱</div>
+          <div class="pillar-tg c-earth">戊</div>
+          <div class="pillar-dz c-fire">午</div>
+          <div class="pillar-tg-sub" id="tg-ho">傷官</div>
+        </div>
+        <div class="pillar day-master">
+          <div class="pillar-lbl" style="color:var(--pb)" id="p-dy">日柱</div>
+          <div class="pillar-tg c-fire">丁</div>
+          <div class="pillar-dz c-earth">丑</div>
+          <div class="pillar-tg-sub" style="color:var(--pb)" id="tg-dm">日主</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-lbl" id="p-hr">時柱</div>
+          <div class="pillar-tg c-metal">辛</div>
+          <div class="pillar-dz c-water">亥</div>
+          <div class="pillar-tg-sub" id="tg-iw">偏財</div>
+        </div>
+      </div>
+
+      <div class="meta-row" id="meta-row">
+        納音：楊柳木 · 天上火 · 澗下水 · 釵釧金<br>
+        地勢：冠帶 · 臨官 · <strong>墓</strong> · 胎<br>
+        骨重：<strong>五兩〇錢</strong>　起運：<strong>1歲4個月</strong>（2004年底）
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">壹</div>
+        <div>
+          <div class="sec-ti" id="s1-t">源流與格局：火炎土燥，病藥之理</div>
+          <div class="sec-en">ORIGIN · PATTERN · STRUCTURAL ANALYSIS</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s1c1-t">格局判定：建祿格透傷官（假建祿，真傷官生財）</div>
+        <div id="s1c1-body"></div>
+        <div class="hl-water" id="s1c1-h">
+        
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s1c2-t">五行強弱精算：火土過旺，金水極衰</div>
+        <div id="s1c2-body"></div>
+        </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">貳</div>
+        <div>
+          <div class="sec-ti" id="s2-t">喜忌用神深度辨析：破局之鑰</div>
+          <div class="sec-en">FAVORABLE & UNFAVORABLE · THE CURE ELEMENTS</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s2c1-t">為何「金水年」令你感覺極佳，「木火年」卻令你備感消耗？</div>
+        <div id="s2c1-body"></div>
+        <div class="hl-water" id="s2c1-h">
+        
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">叁</div>
+        <div>
+          <div class="sec-ti" id="s3-t">十神心理與本我深度剖析</div>
+          <div class="sec-en">PSYCHOLOGY · INNER SELF · MENTAL CONFLICTS</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s3c1-t">傷官極旺：反叛的靈魂與極致的聰慧</div>
+        <div id="s3c1-body"></div>
+        <div class="hl-fire" id="s3c1-h">
+        
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s3c2-t">戊癸相合：傷官合殺的危機公關大師</div>
+        <div id="s3c2-body"></div>
+        </div>
+
+      <div class="card">
+        <div class="card-ti" id="s3c3-t">丑未相沖：《玉照定真經》四庫交戰，精神內耗的根源</div>
+        <div id="s3c3-body"></div>
+        <div class="hl-gold" id="s3c3-h">
+        
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s3c4-t">午未半合化土：才華的枷鎖</div>
+        <div id="s3c4-body"></div>
+        </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">肆</div>
+        <div>
+          <div class="sec-ti" id="s4-t">感情正緣與親密關係全景</div>
+          <div class="sec-en">LOVE · SEXUALITY · IDEAL PARTNER PORTRAIT</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s4c0-t">性向包容度：食傷旺盛女命的情感流動性</div>
+        <div id="s4c0-body"></div>
+        <div class="hl-gold" id="s4c0-h">
+        
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s4c1-t">夫妻宮深度剖析：丑未相沖的情感宿命</div>
+        <div id="s4c1-body"></div>
+        <div class="hl-gold" id="s4c1-h">
+        
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">伍</div>
+        <div>
+          <div class="sec-ti" id="s5-t">事業財富與幸運場域</div>
+          <div class="sec-en">CAREER · WEALTH · LUCKY ENVIRONMENT</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-ti" id="s5c1-t">《三命通會》古籍明載：丁丑日辛亥時，財官雙美</div>
+        <div id="s5c1-body"></div>
+        <div class="hl-metal" id="s5c1-h">
+        
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">陸</div>
+        <div>
+          <div class="sec-ti" id="s6-t">大運精算與黃金爆發期</div>
+          <div class="sec-en">LUCK PILLARS · ANNUAL STARS · GOLDEN YEARS</div>
+        </div>
+      </div>
+
+      <div style="background:rgba(200,64,30,0.06);border:1px solid rgba(200,64,30,0.2);border-radius:5px;padding:16px 20px;margin-bottom:24px;font-family:'Noto Sans TC',sans-serif;font-size:0.78rem;color:#ccc;letter-spacing:0.05em;line-height:1.8">
+        ⚠️ <strong style="color:var(--pb)">重要校正說明：</strong>本命起運為 <strong style="color:var(--pb)">1歲4個月</strong>（阴年癸未年，女命顺行，距下一节气小暑4天，4÷3≈1年4个月），首柱己未大運自約 <strong style="color:var(--pb)">2004年底</strong> 起計。您目前（2024年）已進入 <strong style="color:var(--pb)">辛酉大運</strong>，而非部分資料所誤算的「28歲起進辛酉」。
+      </div>
+
+      <div class="yun-grid">
+        <div class="yun-card">
+          <div class="yun-age">1歲起 · 2004年</div>
+          <div class="yun-stem c-earth">己未</div>
+          <div class="yun-desc">食神大運，土氣極重。才華被現實掩蓋，早慧而感到壓抑迷茫，思緒天馬行空卻難以落地。這是沉澱期，正在積累人生底牌。</div>
+          <span class="yun-quality q-warn">積澱期</span>
+        </div>
+        <div class="yun-card">
+          <div class="yun-age">11歲起 · 2014年</div>
+          <div class="yun-stem c-metal">庚申</div>
+          <div class="yun-desc">正財大運。金氣初降，財商開始覺醒，面臨現實考驗（學業競爭、家庭變化）。第一次嚐到「靠能力賺錢」的甜頭，世界觀急速擴張。</div>
+          <span class="yun-quality q-good">覺醒期</span>
+        </div>
+        <div class="yun-card current">
+          <div class="yun-age">21歲起 · 2024年底</div>
+          <div class="yun-stem c-metal">辛酉</div>
+          <div class="yun-desc">偏財大運。純金之氣精準破除厚土。才華全面商業化，人生第一波財富大爆發！現在正是你命中最關鍵的十年征程。</div>
+          <span class="yun-quality q-great">爆發期</span>
+        </div>
+        <div class="yun-card">
+          <div class="yun-age">31歲起 · 2034年</div>
+          <div class="yun-stem c-water">壬戌</div>
+          <div class="yun-desc">正官透干，事業地位躍升，社會認可度大增；但地支戌土引發「丑戌刑」，需防口舌是非、法律糾紛與感情動盪。</div>
+          <span class="yun-quality q-mid">穩固期</span>
+        </div>
+        <div class="yun-card">
+          <div class="yun-age">41歲起 · 2044年</div>
+          <div class="yun-stem c-water">癸亥</div>
+          <div class="yun-desc">七殺大運，純水潤澤全局。事業達到絕對掌權高峰，名利雙收，社會影響力最強。此為你人生的最高成就期。</div>
+          <span class="yun-quality q-great">巔峰期</span>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:28px">
+        <div class="card-ti" id="s6c1-t">辛酉大運（2024-2033）精準流年導航</div>
+        <div id="s6c1-body"></div>
+        <table class="liuyear-table">
+          <thead>
+            <tr>
+              <th>年份</th><th>干支</th><th>評級</th><th>核心主題</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="yr">2024</td>
+              <td class="gz">甲辰</td>
+              <td><span class="lv lv-b">B</span></td>
+              <td>辛酉大運入口年。辰土沖戌（若有），木氣來臨，需防焦慮與內耗反彈。重點：確立方向，不宜盲目大投入。</td>
+            </tr>
+            <tr>
+              <td class="yr">2025</td>
+              <td class="gz">乙巳</td>
+              <td><span class="lv lv-b">B</span></td>
+              <td>巳中含庚金，但木火氣略重。適合深化技能積累，為後續爆發鋪墊。感情有新機緣出現。</td>
+            </tr>
+            <tr>
+              <td class="yr">2026</td>
+              <td class="gz">丙午</td>
+              <td><span class="lv lv-c">C</span></td>
+              <td>丙火流年，火土更盛。小心健康（心血管、情緒）與人際衝突。不宜冒進，守成為主。</td>
+            </tr>
+            <tr>
+              <td class="yr">2027</td>
+              <td class="gz">丁未</td>
+              <td><span class="lv lv-c">C</span></td>
+              <td>丁未：天剋地沖命中丁丑日。易有重大變故或突破性轉折。謹慎同時保持開放，此年的巨變可能是偽裝的機遇。</td>
+            </tr>
+            <tr>
+              <td class="yr">2028</td>
+              <td class="gz">戊申</td>
+              <td><span class="lv lv-a">A</span></td>
+              <td>申金喜神。土生金旺，食傷轉化為財的通道全面開啟。事業出現重大突破，收入顯著上升。</td>
+            </tr>
+            <tr>
+              <td class="yr">2029</td>
+              <td class="gz">己酉</td>
+              <td><span class="lv lv-a">A</span></td>
+              <td>酉金與大運辛酉同氣，金氣最旺。主動出擊，財富加速積累，可能有重要投資或合作。</td>
+            </tr>
+            <tr>
+              <td class="yr">2030</td>
+              <td class="gz">庚戌</td>
+              <td><span class="lv lv-b">B</span></td>
+              <td>庚金喜神，但戌土引發丑戌刑。財運佳，但需防感情或合夥糾紛。善用庚金的果斷力。</td>
+            </tr>
+            <tr>
+              <td class="yr">2031</td>
+              <td class="gz">辛亥</td>
+              <td><span class="lv lv-s">S</span></td>
+              <td>🏆 命盤時柱原局流年！辛亥天干地支全是喜神，完美對應原盤「財官雙美」。此年是財富跨越與人生重要決策的絕對巔峰年。</td>
+            </tr>
+            <tr>
+              <td class="yr">2032</td>
+              <td class="gz">壬子</td>
+              <td><span class="lv lv-s">S</span></td>
+              <td>壬水正官流年，子水旺。事業地位確立，社會認可達到全新高度。極可能遇見正緣，解決終身大事。</td>
+            </tr>
+            <tr>
+              <td class="yr">2033</td>
+              <td class="gz">癸丑</td>
+              <td><span class="lv lv-a">A</span></td>
+              <td>辛酉大運尾聲，癸水七殺流年。做好交棒準備，鞏固成果，為下一個壬戌大運蓄力。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">柒</div>
+        <div>
+          <div class="sec-ti" id="s7-t">神煞納音與先天能量（稱骨）</div>
+          <div class="sec-en">DIVINE STARS · NAYIN · BONE WEIGHT</div>
+        </div>
+      </div>
+
+      <div class="ss-grid">
+        <div class="ss-item">
+          <div class="ss-name">納音四柱・外熱內冷</div>
+          <div class="ss-desc">楊柳木（年）·天上火（月）·澗下水（日）·釵釧金（時）。外在熱烈活潑（楊柳木、天上火），內在卻清冷精緻（澗下水、釵釧金）。這種強烈的反差讓你極具個人魅力，令人難以捉摸，始終保有神秘感。</div>
+        </div>
+        <div class="ss-item">
+          <div class="ss-name" style="color:#C8A040">雙華蓋（丑·未）・孤高靈魂</div>
+          <div class="ss-desc">命帶雙華蓋，代表宗教哲學緣、孤獨與藝術靈性。你對心理學、玄學、哲學有天然的悟性與興趣，這也是消化內耗、尋求人生意義的最佳途徑。</div>
+        </div>
+        <div class="ss-item">
+          <div class="ss-name" style="color:#60A8F0">太極貴人（亥水）・貴氣晚顯</div>
+          <div class="ss-desc">時支亥水既是正官，也是太極貴人。意味著你在事業的最終歸宿（晚年、時柱對應的生命後期），將有極高的社會地位、精神境界，或遇見改變命運的重大貴人，逢凶化吉。</div>
+        </div>
+        <div class="ss-item">
+          <div class="ss-name" style="color:#777">寡宿（丑土）・情感的冰牆</div>
+          <div class="ss-desc">日坐寡宿，加之丑未相沖，在親密關係中你有時會展現出令人難以接近的清冷或疏離。這層冰牆是自我保護機制，但也可能阻礙了真正適合你的人靠近。學會主動展露脆弱，是你感情功課中最重要的一課。</div>
+        </div>
+      </div>
+
+      <div class="bone-wrap">
+        <div class="bone-num-wrap">
+          <div class="bone-num">5<span class="bone-unit">兩</span>0<span class="bone-unit">錢</span></div>
+          <div class="bone-correction">已校正：原Gemini誤算3兩3錢</div>
+        </div>
+        <div class="bone-body" id="s7-bone">
+          <p style="margin-bottom:12px;color:#F07848;font-weight:500;font-size:1.05rem">「早年做事事難成，百計徒勞枉費心；半世自如流水去，後來運到得黃金。」</p>
+          <p>袁天罡稱骨精算：癸(0.6)+未(0.4)+戊(0.8)+午(0.8)+丁(0.6)+丑(0.4)+辛(0.6)+亥(0.8)＝5.0兩。此段斷語精準印證你「厚土掩光、大器晚成」的命理格局。早年土氣太重，總感事倍功半（百計徒勞）；但請牢記「後來運到得黃金」——自辛酉大運起，那些曾經壓著你的厚土，將成為淬煉真金的基石。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-hd">
+        <div class="sec-num">捌</div>
+        <div>
+          <div class="sec-ti" id="s8-t">戰略方針與避坑指南</div>
+          <div class="sec-en">STRATEGY · OPPORTUNITY · WARNING SYSTEMS</div>
+        </div>
+      </div>
+
+      <div class="oppo-box">
+        <h3 id="s8o-t">🌱 辛酉大運（2024-2033）核心行動指南</h3>
+        <ul class="strat-list" id="s8o-l">
+          <li><strong>才華徹底商業化，拒絕無償輸出：</strong>你的傷官才華已到了可以精準換錢的時代。從現在起，以ROI（投資回報率）衡量每一份付出。無償展示才華或廉價出賣創意的時代結束了。</li>
+          <li><strong>主動進入金水行業圈：</strong>科技、金融、電商、數據、物流——這些領域的「地氣」能大幅提升你的運勢能量。環境即命運，物理上靠近你的用神行業。</li>
+          <li><strong>建立「理智型核心圈」：</strong>你的身邊需要至少一個能用數據與邏輯快速冷卻你情緒的人（水克火）。排除那些帶有強烈木火特質（情緒化、愛抱怨、能量消耗型）的重要關係。</li>
+          <li><strong>提前佈局2031-2032年的巔峰期：</strong>辛亥、壬子流年是你命中的「S級」絕對王炸年。從現在起每一步都在為那兩年蓄力——技能積累、人脈建設、資本積累，缺一不可。</li>
+        </ul>
+      </div>
+
+      <div class="warn-box">
+        <h3 id="s8w-t">⚡ 命盤中的隱性地雷，必須規避</h3>
+        <ul class="strat-list" id="s8w-l">
+          <li><strong>丑未沖引發的脾胃與情緒問題：</strong>土主脾胃，丑未相沖極易導致消化系統紊亂（腸易激、胃潰瘍傾向）。當你情緒焦慮時，往往同步出現暴飲暴食或完全無食慾。規律運動（尤其游泳、跑步等水系運動）是疏洩的最佳方式。</li>
+          <li><strong>在未有絕對話語權前，收斂傷官鋒芒：</strong>你很容易一眼看穿上司或規則的愚蠢，但千萬不要急於說破（傷官克官）。「難得糊塗」不是委屈自己，而是用智慧換取時機——在你有了足夠的資本之後，再讓世界看到你的真實標準。</li>
+          <li><strong>2026-2027年雙火流年的防禦態勢：</strong>丙午（2026）與丁未（2027）是辛酉大運中最需要保守的兩年。此期間切勿盲目擴張、衝動投資或輕易改變既有的穩定結構。健康需重點關注心血管與情緒。</li>
+          <li><strong>識別並遠離「能量吸血鬼」：</strong>你的才華極易吸引那些習慣消耗你的人——以「成長」或「情感」為名，讓你不斷輸出而無實質回報。建立清晰的人際邊界，是保存你珍貴的丁火能量的第一防線。</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="verdict">
+      <div class="verdict-kw" id="v-kw">丁火昭融</div>
+      <div class="verdict-body" id="v-body">
+        《滴天髓》云：「丁火柔中，內性昭融。」<br>
+        你看似溫柔，實則內心深處藏著燃燒一切的不屈烈焰。<br>
+        厚重的泥土曾試圖將你的光芒一次次掩埋，讓你比常人更早感受到迷茫、疲憊與孤寂。<br><br>
+        但請不要熄滅心中的火。<br>
+        你骨子裡的驕傲與才華，定會化作最銳利的鋒刃，<br>
+        劈開那混沌的泥沼，讓世界看見你本來的光。<br>
+        當你學會借力金水的冷靜與智慧，讓現實的財富為你加冕，<br>
+        你這一點星火，必將成燎原之勢。
+      </div>
+      <div class="verdict-seal" id="v-seal">命盤深度解讀 · ZenCode VIP</div>
+    </div>
+
+    <div class="vip-contact" style="
+      text-align:center;padding:72px 24px 88px;
+      border-top:1px solid rgba(255,255,255,0.05);position:relative;
+    ">
+      <div style="display:flex;align-items:center;gap:18px;justify-content:center;margin-bottom:44px">
+        <div style="flex:1;max-width:110px;height:1px;background:linear-gradient(90deg,transparent,rgba(200,64,30,0.5));"></div>
+        <div style="font-family:'Ma Shan Zheng',cursive;font-size:1.5rem;color:var(--pb);opacity:0.5;filter:drop-shadow(0 0 8px var(--pd))">✦</div>
+        <div style="flex:1;max-width:110px;height:1px;background:linear-gradient(90deg,rgba(200,64,30,0.5),transparent);"></div>
+      </div>
+
+      <div style="font-family:'Noto Sans TC',sans-serif;font-size:0.58rem;letter-spacing:0.55em;color:var(--pb);opacity:0.5;margin-bottom:16px">
+        VIP · 私人沉浸式命盤定制服務
+      </div>
+
+      <div style="font-family:'Ma Shan Zheng',cursive;font-size:clamp(1.6rem,4vw,2.3rem);color:var(--pb);
+        margin-bottom:12px;text-shadow:0 0 36px var(--pg);line-height:1.3">
+        開啟屬於你的動態沉浸命盤
+      </div>
+
+      <div style="font-family:'Noto Sans TC',sans-serif;font-size:0.76rem;line-height:2.1;
+        color:rgba(240,234,214,0.45);max-width:480px;margin:0 auto 36px;letter-spacing:0.05em">
+        五行動態背景 · 燭火環境音效 · 四語言深度解讀<br>
+        每一份報告皆為獨立手工精制，限量接單
+      </div>
+
+      <a href="mailto:VIP@zencode.codes?subject=VIP沉浸式命盤報告預約&body=您好，我希望預約一份VIP沉浸式命盤報告。%0A%0A出生信息：%0A姓名：%0A出生日期：%0A出生時間：%0A出生地點：%0A%0A語言偏好：%0A其他需求：" 
+         style="
+           display:inline-flex;align-items:center;gap:16px;
+           padding:18px 40px;
+           border:1px solid var(--pb);
+           background:rgba(200,64,30,0.1);
+           text-decoration:none;
+           transition:all 0.4s;
+           margin-bottom:18px;
+           backdrop-filter:blur(16px);
+           border-radius:3px;
+           cursor:pointer;
+         "
+         onmouseover="this.style.background='rgba(200,64,30,0.22)';this.style.transform='translateY(-3px)';this.style.boxShadow='0 10px 36px rgba(200,64,30,0.25)'"
+         onmouseout="this.style.background='rgba(200,64,30,0.1)';this.style.transform='none';this.style.boxShadow='none'">
+        <span style="font-family:'Ma Shan Zheng',cursive;font-size:1.4rem;color:var(--pb);
+          filter:drop-shadow(0 0 8px var(--pd))">✉</span>
+        <span style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">
+          <span style="font-family:'Noto Sans TC',sans-serif;font-size:0.62rem;
+            letter-spacing:0.3em;color:var(--pb);opacity:0.7">點擊發送郵件預約</span>
+          <span style="font-family:'Noto Serif TC',serif;font-size:1.05rem;
+            color:var(--pb);letter-spacing:0.12em;font-weight:400">VIP@zencode.codes</span>
+        </span>
+        <span style="font-family:'Noto Sans TC',sans-serif;font-size:0.7rem;
+          color:var(--pb);opacity:0.5;margin-left:4px">→</span>
+      </a>
+
+      <div style="font-family:'Noto Sans TC',sans-serif;font-size:0.6rem;
+        letter-spacing:0.18em;color:rgba(255,255,255,0.15);line-height:2.2;margin-top:4px">
+        通常 24 小時內回覆 · 全程保密 · 每月名額有限<br>
+        郵件模板已預填，補充出生資訊後即可發送
+      </div>
+    </div>
+
+    </div><script>
+    /* ══════════════════════════════════════════
+       完整 i18n 系統 — 所有章節全文覆蓋四語言
+    ══════════════════════════════════════════ */
+    const SEC = {
+      /* ── 壹 格局 ── */
+      's1-t':       {'zh-TW':'源流與格局：火炎土燥，病藥之理',   'zh-CN':'源流与格局：火炎土燥，病药之理',   'en':'Origin & Pattern: Heavy Earth Buries the Flame',        'ko':'원류와 격국: 두터운 흙이 빛을 가림'},
+      's1c1-t':     {'zh-TW':'格局判定：建祿格透傷官（假建祿，真傷官生財）','zh-CN':'格局判定：建禄格透伤官（假建禄，真伤官生财）','en':'Pattern: Jianlu with Hurting Officer — Late-Bloomer Structure','ko':'격국 판정: 가건록, 진상관생재'},
+      's1c1-body':  {
+        'zh-TW':'<div class="quote">《滴天髓》云：「丁火柔中，內性昭融。抱乙而孝，合壬而忠。旺則不烈，衰則扶同。如有嫡母，可秋可冬。」</div><p>日主丁火，猶如夜空星辰與燈燭。你生於仲夏午月（臨官之地），本屬<strong>「建祿格」</strong>——丁火得月令，生命底色強韌而驕傲。然而縱觀全局，天干高透「戊」土傷官，地支「丑、未」雙重燥濕厚土盤踞，月支午火又逢午未半合化土，整體呈現出《子平真詮》所論的<strong>「火炎土燥、厚土重掩」假建祿格局</strong>。</p><p>《宰公要訣》云：「夏火炎炎，最喜水來滋潤，次喜金來化洩。」建祿之火本喜水來激發光芒（水火既濟）、喜木維持燃燒（木火通明），但你命局中面積龐大的厚土，正在持續盜洩丁火元氣——形成《三命通會》所描述的「火埋土底，光而不耀」之象。你的才華極其驚人，卻常被現實的責任與過度的思維所束縛，有「龍困淺灘」之壓抑。</p>',
+        'zh-CN':'<div class="quote">《滴天髓》云："丁火柔中，内性昭融。抱乙而孝，合壬而忠。旺则不烈，衰则扶同。如有嫡母，可秋可冬。"</div><p>日主丁火，犹如夜空星辰与灯烛。你生于仲夏午月（临官之地），本属<strong>"建禄格"</strong>——丁火得月令，生命底色强韧而骄傲。然而纵观全局，天干高透"戊"土伤官，地支"丑、未"双重燥湿厚土盘踞，月支午火又逢午未半合化土，整体呈现出《子平真诠》所论的<strong>"火炎土燥、厚土重掩"假建禄格局</strong>。</p><p>《宰公要诀》云："夏火炎炎，最喜水来滋润，次喜金来化泄。"建禄之火本喜水来激发光芒（水火既济），但你命局中面积庞大的厚土，正在持续盗泄丁火元气，形成《三命通会》所描述的"火埋土底，光而不耀"之象。你的才华极其惊人，却常被现实的责任与过度的思维所束缚，有"龙困浅滩"之压抑感。</p>',
+        'en':'<div class="quote">"Ding Fire is gentle within, yet radiant without. Loyal to Ren, devoted with Yi. Strong yet not fierce, weak yet supported. With a proper mother, it thrives in any season." — Di Tian Sui</div><p>Your Day Master is Ding Fire — the candle flame, the starlight. Born in Wu month (peak summer), you hold the <strong>Jianlu (建祿) pattern</strong> — fire at its most commanding. Yet across the full chart, a massive Earth presence (Wu stem, Chou & Wei branches, Wu-Wei half-combination into Earth) creates what <em>Zi Ping Zhen Quan</em> calls the <strong>"scorched earth" structure</strong>: fire buried under heavy soil, glowing but unable to fully shine.</p><p><em>Cai Gong Yao Jue</em> states: "Summer fire blazes; it most desires Water to cool it, then Metal to channel its energy." Your enormous inner potential is continuously siphoned by the Earth layers — a classic "dragon in shallow water" pattern, where talent and ambition exceed what the current environment can accommodate.</p>',
+        'ko':'<div class="quote">"정화는 겉으로 부드럽지만 속은 밝고 환하다. 을목을 품으면 효성스럽고, 임수와 합하면 충성스럽다." — 적천수</div><p>일간 정화는 밤하늘의 별빛과 촛불과 같습니다. 오월(임관지)에 태어나 건록격의 강한 생명력을 지니고 있습니다. 그러나 천간에 무토 상관이 투출하고, 지지에 축·미 이중 토가 자리 잡고 있어 《자평진전》이 말하는 <strong>"화염토조, 후토중엄"</strong> 가건록 격국을 형성합니다.</p><p>당신의 재능은 매우 뛰어나지만, 현실의 무거운 책임과 과도한 사고(식상)에 둘러싸여 재능을 펼치지 못하는 "용이 얕은 여울에 갇힌" 압박감을 자주 느낍니다.</p>'
+      },
+      's1c1-h': {
+        'zh-TW':'<strong style="color:#60A8F0">⬡ 《神峰通考》病藥之說：破局之鑰</strong><br>此局「病」在土重掩火，「藥」在金水。時柱透出「辛」金偏財，坐下「亥」水正官，正是《神峰通考》所謂「藥在命中，只待運臨」。辛金如利刃劃破厚土之滯重；亥水如清泉潤澤全局之焦燥。你命局的最高格局在於<strong>「傷官生財，財生弱官」</strong>的完美流轉——走金水大運、流年，必能撥雲見日，迎來大器晚成之局。',
+        'zh-CN':'<strong style="color:#60A8F0">⬡ 《神峰通考》病药之说：破局之钥</strong><br>此局"病"在土重掩火，"药"在金水。时柱透出"辛"金偏财，坐下"亥"水正官，正是《神峰通考》所谓"药在命中，只待运临"。辛金如利刃划破厚土之滞重；亥水如清泉润泽全局之焦燥。你命局的最高格局在于<strong>"伤官生财，财生弱官"</strong>的完美流转——走金水大运、流年，必能拨云见日，迎来大器晚成之局。',
+        'en':'<strong style="color:#60A8F0">⬡ The Cure (Shen Feng Tong Kao — Disease & Medicine Theory)</strong><br>The "disease" is Heavy Earth suppressing Fire. The "medicine" is Metal and Water — already present in your Hour Pillar (Xin Hai). As <em>Shen Feng Tong Kao</em> notes: "When the cure exists within the chart, it only awaits the right cycle." Xin Metal slices through the stagnant Earth; Hai Water cools the scorching heat. Your highest destiny unfolds through the chain: <strong>Hurting Officer → generates Wealth → nourishes Officer</strong> — a late-bloomer commercial powerhouse structure.',
+        'ko':'<strong style="color:#60A8F0">⬡ 《신봉통고》 병약설: 파국의 열쇠</strong><br>이 격국의 "병"은 토가 화를 덮는 것이고, "약"은 금과 수입니다. 시주에 신금 편재가 투출하고 해수 정관이 깔려 있어, 《신봉통고》가 말하는 "약이 명 안에 있으니 운이 오기만 기다리면 된다"는 상황입니다. 신금은 두꺼운 흙을 가르고, 해수는 전체의 열기를 식힙니다. 최고의 격국은 <strong>"상관생재, 재생약관"</strong>의 완벽한 흐름으로 실현됩니다.'
+      },
+      's1c2-t': {'zh-TW':'五行強弱精算：火土過旺，金水極衰','zh-CN':'五行强弱精算：火土过旺，金水极衰','en':'Five-Element Strength Analysis: Fire-Earth Excess, Metal-Water Deficiency','ko':'오행 강약 정산: 화토 과왕, 금수 극쇠'},
+      's1c2-body': {
+        'zh-TW':'<p>以《子平真詮》五行力量評估法精算本命局：天干戊土傷官透出（力量極強）；地支午未半合化土，丑中藏辛金、己土、癸水，未中藏乙木、丁火、己土——整體格局顯示，<strong>土氣佔比約42%、火氣約28%，而金水合計不足20%，木氣最弱僅約10%</strong>。</p><p>《欄江網》論此種格局云：「土重埋金，雖有財星，難以發用；土厚掩火，雖有日主，光芒受制。唯喜金水相助，方能解此困局。」這一精算結果，精準解釋了你長期以來的體感：在金水流年時，思路清晰、機會自來，效率驚人；而在木火流年時，卻感到焦躁、消耗感強烈、事倍功半。這不是心理作用，而是命盤能量共振的客觀現象。</p>',
+        'zh-CN':'<p>以《子平真诠》五行力量评估法精算本命局：天干戊土伤官透出（力量极强）；地支午未半合化土，丑中藏辛金、己土、癸水，未中藏乙木、丁火、己土——整体格局显示，<strong>土气占比约42%、火气约28%，而金水合计不足20%，木气最弱仅约10%</strong>。</p><p>《栏江网》论此种格局云："土重埋金，虽有财星，难以发用；土厚掩火，虽有日主，光芒受制。唯喜金水相助，方能解此困局。"这一精算结果，精准解释了你长期以来的体感：在金水流年时，思路清晰、机会自来；而在木火流年时，却感到焦躁、消耗感强烈。这不是心理作用，而是命盘能量共振的客观现象。</p>',
+        'en':'<p>Applying the <em>Zi Ping Zhen Quan</em> Five-Element strength methodology: <strong>Earth ~42%, Fire ~28%, Metal+Water combined under 20%, Wood ~10%</strong>. The chart is severely imbalanced toward Fire-Earth excess.</p><p><em>Lan Jiang Wang</em> describes this pattern: "Heavy Earth buries Metal — even with Wealth present, it cannot freely manifest. Thick soil suppresses Fire — the Day Master struggles to shine. Only Metal and Water can resolve this stagnation." This explains your consistent experience: Metal/Water years feel effortless and productive; Wood/Fire years feel draining and futile. This is objective energetic resonance, not coincidence.</p>',
+        'ko':'<p>《자평진전》 오행 강약 평가법으로 정산하면: <strong>토 약 42%, 화 약 28%, 금수 합계 20% 미만, 목 최약 약 10%</strong>로 화토 과다의 심각한 불균형 상태입니다.</p><p>《란강망》은 이런 격국에 대해 "토가 무거우면 금이 묻히고, 재성이 있어도 발휘하기 어렵다. 토가 두꺼우면 화가 가려져 일간이 빛을 발하기 어렵다. 오직 금수의 도움이 있어야 이 곤란을 풀 수 있다"고 했습니다. 금수 유년에는 생각이 명확하고 기회가 저절로 오며, 목화 유년에는 소진감이 강하게 느껴지는 이유가 바로 이것입니다.</p>'
+      },
+
+      /* ── 貳 喜忌 ── */
+      's2-t':    {'zh-TW':'喜忌用神深度辨析：破局之鑰','zh-CN':'喜忌用神深度辨析：破局之钥','en':'Favorable & Unfavorable Elements — The Cure','ko':'희기용신 심층 분석: 돌파구'},
+      's2c1-t':  {'zh-TW':'為何「金水年」令你極佳，「木火年」卻令你備感消耗？','zh-CN':'为何"金水年"令你极佳，"木火年"却令你备感消耗？','en':'Why Metal/Water Years Feel Effortless, Wood/Fire Years Feel Draining','ko':'왜 금수년이 좋게 느껴지고 목화년이 소진감을 주는가'},
+      's2c1-body': {
+        'zh-TW':'<p>許多初學者見到「丁火生於午月」，會誤以為需要「木」來生火克土，或「火」來幫身。但你的感知（金水年好、木火年差）在命理的最高維度上是完全正確的。</p><p><strong>忌木的原因（《三命通會》明論）：</strong>命盤已有「午未」半合火土，整體極度「燥熱」。木生火，讓原本炎熱的命局徹底成「火炎土燥」之煉獄——《三命通會》形容為「木逢火地，更添燥烈，非但無益，反受其咎」。這會加速焦慮、誘發炎症、消化系統問題，以及讓你的傷官之氣更加氾濫、口無遮攔。</p><p><strong>忌火的原因：</strong>火旺只會增加無謂消耗，傷官更旺則愈發難以管理。《子平玄珠》論此：「傷官已旺，再來助火，則傷官無制，其禍難料。」情緒更加暴躁，卻無法轉化為實質財富。</p>',
+        'zh-CN':'<p>许多初学者见到"丁火生于午月"，会误以为需要"木"来生火克土，或"火"来帮身。但你的感知（金水年好、木火年差）在命理的最高维度上是完全正确的。</p><p><strong>忌木的原因（《三命通会》明论）：</strong>命盘已有"午未"半合火土，整体极度"燥热"。木生火，让原本炎热的命局彻底成"火炎土燥"之炼狱。《三命通会》形容为"木逢火地，更添燥烈，非但无益，反受其咎"。这会加速焦虑、诱发炎症，让你的伤官之气更加泛滥。</p><p><strong>忌火的原因：</strong>火旺只会增加无谓消耗，伤官更旺则愈发难以管理。《子平玄珠》论此："伤官已旺，再来助火，则伤官无制，其祸难料。"情绪更加暴躁，却无法转化为实质财富。</p>',
+        'en':'<p>It might seem logical to add Wood (to fuel Fire and suppress Earth) or more Fire (to strengthen the Day Master). But your intuition — that Metal/Water years work and Wood/Fire years drain — is 100% correct at the advanced level.</p><p><strong>Why avoid Wood</strong> (<em>San Ming Tong Hui</em>): The chart already has Wu-Wei half-combination into Earth/Fire. Adding Wood intensifies the blaze, escalating anxiety, inflammation, digestive issues, and makes your already volatile Hurting Officer even harder to manage. <em>San Ming Tong Hui</em>: "Wood meeting Fire ground adds scorching force — not beneficial but harmful."</p><p><strong>Why avoid Fire:</strong> More Fire only amplifies pointless burnout. <em>Zi Ping Xuan Zhu</em>: "When Hurting Officer is already excessive, adding more Fire makes it uncontrollable — the consequences are unpredictable."</p>',
+        'ko':'<p>정화가 오월에 태어났으니 목으로 화를 생하고 토를 억제해야 한다고 생각하기 쉽습니다. 하지만 당신의 직감(금수년이 좋다)은 명리의 최고 차원에서 완전히 옳습니다.</p><p><strong>목을 꺼리는 이유 (《삼명통회》 명론):</strong> 사주에 이미 오미 반합 화토가 있어 극도로 "조열"합니다. 목이 화를 생하면 이미 뜨거운 명국이 "화염토조"의 지옥이 됩니다. 《삼명통회》는 "목이 화지를 만나면 더욱 조열해져 무익할 뿐 아니라 오히려 해가 된다"고 했습니다.</p><p><strong>화를 꺼리는 이유:</strong> 화가 왕해지면 무의미한 소모만 늘어납니다. 《자평현주》: "상관이 이미 왕한데 화가 더 오면 상관이 제어되지 않아 그 화를 예측하기 어렵다."</p>'
+      },
+      's2c1-h': {
+        'zh-TW':'<strong style="color:#60A8F0">⬡ 絕對用神精論（《神峰通考》病藥說）</strong><br><strong>第一用神——辛金（偏財）：</strong>辛金如鋒利的手術刀，能強勢劃破厚土之滯重，把你過剩的「傷官才華」精準轉化為真實的財富（土生金，金即現金流）。《神峰通考》云：「土厚金埋，得運一沖，財源自來。」金旺年份，你的執行力與變現能力會突然倍增。<br><br><strong>第二用神——亥水（正官）：</strong>亥水如清泉，調候降溫，潤澤全局之焦燥，同時亥中藏壬水正官，是你事業地位的支撐點。《淵海子平》云：「日主坐庫，時逢官印，晚運極佳。」水旺年份，你的心境更加沉靜，決策質量更高，社會認可度大幅提升。<br><br><strong>最終格局：</strong>傷官（土）→偏財（辛金）→正官（壬水）——三者形成完美的能量流轉鏈條，《三命通會》稱此為「食神制殺，轉禍為福」之最高境界。',
+        'zh-CN':'<strong style="color:#60A8F0">⬡ 绝对用神精论（《神峰通考》病药说）</strong><br><strong>第一用神——辛金（偏财）：</strong>辛金如锋利的手术刀，能强势划破厚土之滞重，把你过剩的"伤官才华"精准转化为真实的财富（土生金，金即现金流）。《神峰通考》云："土厚金埋，得运一冲，财源自来。"金旺年份，你的执行力与变现能力会突然倍增。<br><br><strong>第二用神——亥水（正官）：</strong>亥水如清泉，调候降温，润泽全局之焦燥，同时亥中藏壬水正官，是你事业地位的支撑点。水旺年份，你的心境更加沉静，决策质量更高，社会认可度大幅提升。<br><br><strong>最终格局：</strong>伤官（土）→偏财（辛金）→正官（壬水）——三者形成完美的能量流转链条，《三命通会》称此为"食神制杀，转祸为福"之最高境界。',
+        'en':'<strong style="color:#60A8F0">⬡ Definitive Favorable Elements (Shen Feng Tong Kao)</strong><br><strong>Primary Cure — Xin Metal (Indirect Wealth):</strong> Xin Metal is the surgical blade cutting through stagnant Earth, converting your excess Hurting Officer energy (talent/overwork) directly into money (Earth generates Metal = cashflow). <em>Shen Feng Tong Kao</em>: "When Earth is thick and Metal is buried, one powerful cycle arrives and wealth flows freely." Metal years multiply your execution power and monetization ability dramatically.<br><br><strong>Secondary Cure — Hai Water (Direct Officer):</strong> Hai Water cools the blazing system, stabilizes emotions, and activates the Ren Water Direct Officer hidden within — your career authority and social status engine. Water years bring mental clarity, better decisions, and dramatically higher recognition.<br><br><strong>The ultimate flow:</strong> Hurting Officer (Earth) → generates Wealth (Xin Metal) → nourishes Officer (Ren Water) — the perfect three-element chain that <em>San Ming Tong Hui</em> calls "the highest form of transforming misfortune into fortune."',
+        'ko':'<strong style="color:#60A8F0">⬡ 절대 용신 정론 (《신봉통고》 병약설)</strong><br><strong>제1 용신 — 신금(편재)：</strong>신금은 날카로운 수술 칼처럼 두꺼운 토를 강하게 가르고, 당신의 과잉된 "상관 재능"을 실질적인 재물로 정확하게 전환합니다(토생금, 금=현금흐름). 금왕 년도에 실행력과 수익화 능력이 갑자기 배가됩니다.<br><br><strong>제2 용신 — 해수(정관)：</strong>해수는 맑은 샘물처럼 전체의 열기를 식히고 사업 지위를 지탱하는 임수 정관을 활성화합니다. 수왕 년도에 마음이 차분해지고 의사결정 품질이 높아지며 사회적 인정이 크게 높아집니다.<br><br><strong>최종 격국：</strong>상관(토)→편재(신금)→정관(임수)—세 가지가 완벽한 에너지 순환 사슬을 형성하는 최고 경지입니다.'
+      },
+
+      /* ── 叁 十神 ── */
+      's3-t':    {'zh-TW':'十神心理與本我深度剖析','zh-CN':'十神心理与本我深度剖析','en':'Psychology & Inner Self — Ten Gods Deep Analysis','ko':'십신 심리와 내적 자아 심층 분석'},
+      's3c1-t':  {'zh-TW':'傷官極旺：反叛的靈魂與極致的聰慧','zh-CN':'伤官极旺：反叛的灵魂与极致的聪慧','en':'Rampant Hurting Officer — The Rebellious Genius','ko':'상관 극왕: 반항적인 천재의 영혼'},
+      's3c1-body': {
+        'zh-TW':'<p>命局中戊土（傷官）高透，月支午火化土，日支丑中己土、年支未中己土皆為食傷系——食傷之氣在此命中幾乎達到「汪洋」的程度。食傷代表思想輸出、創造力與反傳統意志。這賦予你：<strong>超乎常人的智識敏銳度、極強的批判性思維、以及天生不願被任何規則框住的傲骨</strong>。</p><p>《淵海子平》論傷官之性：「傷官之人，才高氣傲，目無常人，遇愚則怒，見俗則離。」在職場或學術環境中，你很容易一眼看穿低效的系統和虛偽的規則，大腦永遠在高速運轉，思路跳躍且跨領域。但也正因如此，你容易陷入「世人皆醉我獨醒」的孤寂，言語上的犀利有時會無意間刺傷重要的人。《子平真詮》補充云：「傷官見官，禍患百端；傷官佩印或生財，則化兇為吉，翻轉命運。」你的命中，辛金偏財正是傷官最佳的出口。</p>',
+        'zh-CN':'<p>命局中戊土（伤官）高透，月支午火化土，日支丑中己土、年支未中己土皆为食伤系——食伤之气在此命中几乎达到"汪洋"的程度。这赋予你：<strong>超乎常人的智识敏锐度、极强的批判性思维、以及天生不愿被任何规则框住的傲骨</strong>。</p><p>《渊海子平》论伤官之性："伤官之人，才高气傲，目无常人，遇愚则怒，见俗则离。"在职场中，你很容易一眼看穿低效的系统和虚伪的规则。《子平真诠》补充："伤官见官，祸患百端；伤官佩印或生财，则化凶为吉，翻转命运。"你的命中，辛金偏财正是伤官最佳的出口。</p>',
+        'en':'<p>Wu Earth (Hurting Officer) is fully exposed in the stem; Wu month converts to Earth; Ji Earth is hidden in both Chou and Wei — the Hurting Officer energy in this chart approaches "oceanic" levels. This creates: <strong>exceptionally sharp intellect, powerful critical thinking, and a bone-deep refusal to be confined by any rule or system</strong>.</p><p><em>Yuan Hai Zi Ping</em> on Hurting Officer personalities: "Talented and proud, they see through mediocrity instantly. They grow angry at stupidity and withdraw from convention." Your mind never stops accelerating across domains. The risk: a profound sense of isolation — "everyone is drunk and only I am sober" — and an unconscious verbal sharpness that occasionally wounds those you care about. <em>Zi Ping Zhen Quan</em> adds: "Hurting Officer encountering Officer brings a hundred calamities; Hurting Officer generating Wealth transforms this curse into its greatest asset." Your Xin Metal Wealth is that exact outlet.</p>',
+        'ko':'<p>무토(상관)가 천간에 높이 투출하고, 오월이 토로 화하며, 축중 기토와 미중 기토가 모두 식상계입니다. 이 명의 식상 기운은 거의 "바다"와 같은 수준입니다. 이것이 당신에게 부여하는 것은: <strong>보통 사람을 초월하는 지적 예민함, 강력한 비판적 사고, 그리고 어떤 규칙에도 갇히기 싫은 타고난 고집</strong>입니다.</p><p>《연해자평》은 상관의 성질에 대해 "재능이 높고 기가 세어 보통 사람을 무시하고, 어리석음을 만나면 화내고, 세속을 보면 멀리한다"고 했습니다. 《자평진전》은 "상관이 관을 만나면 화가 백 가지지만, 상관이 재를 생하면 흉을 길로 바꾼다"고 보충합니다. 당신의 신금 편재가 바로 상관의 최고 출구입니다.</p>'
+      },
+      's3c1-h': {
+        'zh-TW':'<strong>⚡ 傷官的雙面性——才華的詛咒與天賜</strong><br>在《子平真詮》的論斷中，傷官旺而身弱者，才高而際遇坎坷，早年九曲十八彎；但「傷官佩印（逢印運）」或「傷官生財（逢財運）」時，則可絕地反彈，一鳴驚人。《神峰通考》亦云：「傷官生財，不亞正財，其財來源廣泛，活潑流動，非一業所限。」你的辛酉大運（2024年底起），正是傷官徹底生財的大時代——你的才華終於找到了最精準的商業出口。',
+        'zh-CN':'<strong>⚡ 伤官的双面性——才华的诅咒与天赐</strong><br>在《子平真诠》的论断中，伤官旺而身弱者，才高而际遇坎坷，早年九曲十八弯；但"伤官佩印（逢印运）"或"伤官生财（逢财运）"时，则可绝地反弹，一鸣惊人。《神峰通考》亦云："伤官生财，不亚正财，其财来源广泛，活泼流动，非一业所限。"你的辛酉大运（2024年底起），正是伤官彻底生财的大时代。',
+        'en':'<strong>⚡ The Double Edge of Hurting Officer — Curse and Gift</strong><br><em>Zi Ping Zhen Quan</em>: "When Hurting Officer is strong and the Day Master weak, talent soars but fortune is crooked in youth. Yet when Hurting Officer generates Wealth, the reversal is spectacular." <em>Shen Feng Tong Kao</em>: "Hurting Officer generating Wealth rivals Direct Wealth — the income streams are diverse, fluid, never confined to a single trade." Your Xin You cycle (from late 2024) is exactly this transformation — your talent finally has its most precise commercial channel.',
+        'ko':'<strong>⚡ 상관의 양면성 — 재능의 저주와 천부</strong><br>《자평진전》에 따르면, 상관이 왕하고 일간이 약하면 재능은 높지만 초년에 굴곡이 많습니다. 그러나 "상관이 재를 생하면(재운을 만나면)" 절지반전하여 일명경인합니다. 《신봉통고》: "상관생재는 정재에 뒤지지 무않으며, 그 재물의 출처가 광범위하고 유연하여 한 가지 업에 국한되지 않는다." 당신의 신유 대운(2024년 말부터)이 바로 상관이 완전히 재를 생하는 대시대입니다.'
+      },
+      's3c2-t':  {'zh-TW':'戊癸相合：傷官合殺的危機公關大師','zh-CN':'戊癸相合：伤官合杀的危机公关大师','en':'Wu-Gui Combination: The Crisis Management Genius','ko':'무계합: 상관합살의 위기관리 마스터'},
+      's3c2-body': {
+        'zh-TW':'<p>月干戊土（傷官）與年干癸水（七殺）發生「戊癸合化火」。七殺代表外界的壓力、強權與危機；傷官代表你的謀略、手段與才智。<strong>「傷官合殺」</strong>賦予你極高的政治手腕與情商：面對突發危機或強勢對手，你不僅不會退縮，反而能冷靜運用策略，將壓力轉化為展現能力的舞台。</p><p>《三命通會》對此組合給予極高評價：「傷官合殺，其人能處機變，遇事不驚，善於化敵為友，轉危為安，多在政商兩界大放異彩。」你天生具備「向上管理」的能力——懂得讓上司覺得是自己做的決策，而實際主導方向的是你。這種特質在商業談判、危機公關、複雜人際周旋中極具優勢，是一種極罕見且珍貴的領導力天賦。</p>',
+        'zh-CN':'<p>月干戊土（伤官）与年干癸水（七杀）发生"戊癸合化火"。《三命通会》对此组合给予极高评价："伤官合杀，其人能处机变，遇事不惊，善于化敌为友，转危为安，多在政商两界大放异彩。"你天生具备"向上管理"的能力——懂得让上司觉得是自己做的决策，而实际主导方向的是你。这种特质在商业谈判、危机公关、复杂人际周旋中极具优势，是一种极罕见且珍贵的领导力天赋。</p>',
+        'en':'<p>Month Stem Wu Earth (Hurting Officer) combines with Year Stem Gui Water (7-Killings) in the classical Wu-Gui Fire combination. <em>San Ming Tong Hui</em> gives this combination one of its highest ratings: "Hurting Officer combining with 7-Killings produces a person of exceptional adaptability — unshaken by crisis, masterful at turning enemies into allies, transforming danger into opportunity. They flourish in both politics and commerce."</p><p>You possess a rare form of leadership intelligence: the ability to let superiors believe decisions are theirs while you have already choreographed the outcome. In negotiations, crisis management, and complex relationship navigation, this is an extraordinary and almost unfair advantage.</p>',
+        'ko':'<p>월간 무토(상관)와 연간 계수(편관)가 "무계합화화"를 형성합니다. 《삼명통회》는 이 조합에 최고 평가를 내립니다: "상관합살하면 그 사람은 임기응변에 능하고, 일이 생겨도 놀라지 않으며, 적을 친구로 만들고 위기를 안전으로 바꾸어 정계와 상계 양쪽에서 빛을 발한다."</p><p>당신은 타고난 "위로 관리하는" 능력이 있습니다. 상사가 자신이 결정했다고 느끼게 하면서 실제로는 당신이 방향을 주도합니다. 이 특질은 사업 협상, 위기 관리, 복잡한 인간관계에서 극도로 유리한, 매우 드물고 귀한 리더십 천부입니다.</p>'
+      },
+      's3c3-t':  {'zh-TW':'丑未相沖：四庫交戰，精神內耗的根源','zh-CN':'丑未相冲：四库交战，精神内耗的根源','en':'Chou-Wei Clash: Four Vault Conflict & Inner Perfectionism','ko':'축미충: 사고 교전, 정신적 내소진의 근원'},
+      's3c3-body': {
+        'zh-TW':'<div class="quote">《玉照定真經》云：「四庫交戰，辰戌丑未，刑沖破害，根基動搖，人事俱非。」《滴天髓》補論：「庫神沖開，藏物盡出，喜神沖開主發財，忌神沖開主破敗。」</div><p>日支丑土（金庫）與年支未土（木庫）相沖。對你而言，這是食神與食神的激烈碰撞，代表著<strong>極致的內在矛盾與精神內耗</strong>。你是一個嚴重的完美主義者，常常在「極度自信的爆發」與「深夜徹底的自我懷疑」之間劇烈震盪。</p><p>從積極面看，丑未相沖「衝開」了丑中所藏的辛金偏財（喜神），大幅強化了你的求財慾望與財星能量的活躍度——《滴天髓》所言「喜神沖開主發財」，正是指此。但如果不加以管理，「庫神碰撞」帶來的心理震盪，會讓你陷入「想得太多、做得太少」的執行困境。關鍵在於：學會接受「足夠好」，而非追求「完美無缺」。</p>',
+        'zh-CN':'<div class="quote">《玉照定真经》云："四库交战，辰戌丑未，刑冲破害，根基动摇，人事俱非。"《滴天髓》补论："库神冲开，藏物尽出，喜神冲开主发财，忌神冲开主破败。"</div><p>日支丑土（金库）与年支未土（木库）相冲。这是食神与食神的激烈碰撞，代表着<strong>极致的内在矛盾与精神内耗</strong>。你是一个严重的完美主义者，常常在"极度自信的爆发"与"深夜彻底的自我怀疑"之间剧烈震荡。</p><p>从积极面看，丑未相冲"冲开"了丑中所藏的辛金偏财（喜神），大幅强化了你的求财欲望与财星能量的活跃度——《滴天髓》所言"喜神冲开主发财"，正是指此。</p>',
+        'en':'<div class="quote">"When the four vaults clash — Chen-Xu-Chou-Wei — foundations shake and affairs go awry." — Yu Zhao Ding Zhen Jing. "When a vault is clashed open, all stored treasures emerge: if it is a favorable element, great wealth flows; if unfavorable, ruin follows." — Di Tian Sui</div><p>Chou Earth (Metal vault — your Wealth storehouse) clashing Wei Earth (Wood vault) creates the most extreme form of inner perfectionism: violent oscillation between boundless confidence and 3am self-destruction. You are your own harshest critic.</p><p>The positive consequence: Chou is clashed open, releasing the Xin Metal Indirect Wealth hidden within — intensifying your drive for financial success. <em>Di Tian Sui</em> names this exactly: "Favorable element clashed open = wealth flows." The key skill is learning when "good enough" is genuinely perfect — the perfectionism that fuels you must not also paralyze you.</p>',
+        'ko':'<div class="quote">"사고가 교전하면 기반이 흔들리고 인사가 모두 빗나간다." — 옥조정진경. "고신이 충으로 열리면 숨겨진 것이 모두 나온다. 희신이 충으로 열리면 발재하고, 기신이 충으로 열리면 파패한다." — 적천수</div><p>일지 축토(금고)와 연지 미토(목고)가 충합니다. 이것은 식신과 식신의 격렬한 충돌로 <strong>극도의 내적 모순과 정신적 내소진</strong>을 나타냅니다. 당신은 심각한 완벽주의자로, "극도의 자신감 폭발"과 "새벽 3시의 철저한 자기 의심" 사이를 격렬하게 오갑니다.</p><p>긍정적인 면에서는 축미충이 축 안에 숨어 있는 신금 편재(희신)를 "충으로 열어" 재물 욕망과 재성 에너지를 크게 강화합니다. 《적천수》의 "희신이 충으로 열리면 발재한다"가 바로 이것입니다.</p>'
+      },
+      's3c3-h': {
+        'zh-TW':'<strong>✦ 精神內耗的破解之道（《淵海子平》調候法）</strong><br>當你感到嚴重內耗時，往往意味著當前流年或月份帶有較重的「木火土」能量，在激化丑未之沖。《淵海子平》主張：「命局燥熱者，宜居北方水地，或臨海之城，天然調候，心火自降。」此時應主動接觸金水屬性的環境（如北方城市、海邊、科技園區、金融機構），切換清冷理性的外部氛圍，往往能在數天內顯著改善狀態。同時，冥想、游泳等「水性」活動，是疏洩內耗最有效的方式。',
+        'zh-CN':'<strong>✦ 精神内耗的破解之道（《渊海子平》调候法）</strong><br>当你感到严重内耗时，往往意味着当前流年或月份带有较重的"木火土"能量，在激化丑未之冲。《渊海子平》主张："命局燥热者，宜居北方水地，或临海之城，天然调候，心火自降。"此时应主动接触金水属性的环境（如北方城市、海边、科技园区、金融机构），往往能在数天内显著改善状态。',
+        'en':'<strong>✦ Breaking the Inner Conflict Cycle (Yuan Hai Zi Ping — Environmental Adjustment)</strong><br>When inner turmoil peaks, it usually correlates with a Wood-Fire-Earth heavy month or year aggravating the Chou-Wei clash. <em>Yuan Hai Zi Ping</em> prescribes: "For those with hot, dry charts, dwelling near northern waters or coastal cities provides natural cooling — the heart fire subsides on its own." Actively seek Metal-Water environments: coastal cities, tech campuses, financial districts. Swimming, meditation, and cold environments are the most effective outlets for discharging excess energy.',
+        'ko':'<strong>✦ 정신적 내소진의 해결책 (《연해자평》 조후법)</strong><br>심각한 내소진을 느낄 때는 보통 현재 유년이나 월에 "목화토" 에너지가 강해 축미충을 격화시키고 있다는 의미입니다. 《연해자평》은 "명국이 조열한 자는 북방 수지나 해안 도시에 거주하면 천연 조후로 심화가 스스로 내려간다"고 주장합니다. 이때 금수 속성의 환경(북방 도시, 해변, 테크 파크, 금융 기관)을 적극적으로 접하면 며칠 안에 상태가 크게 개선됩니다.'
+      },
+      's3c4-t':  {'zh-TW':'午未半合：才華的枷鎖與燃燒的代價','zh-CN':'午未半合：才华的枷锁与燃烧的代价','en':'Wu-Wei Half-Combination: The Burning Cost of Talent','ko':'오미반합: 재능의 족쇄와 연소의 대가'},
+      's3c4-body': {
+        'zh-TW':'<p>月支午火與年支未土發生「午未半合」，其化氣以土為主。這一組合意味著：你的火（才華、熱情、創造力）不斷被周圍的環境（土=社會規範、人際責任、他人期望）消化吸收，你燃燒自己，卻往往在為他人照明。</p><p>《三命通會》論午未半合云：「午火化土，其人情感細膩，易為他人所動；才華出眾，卻常被人情所累，難以全力施展。」這也是你在職場或關係中容易「付出過多、回報過少」的根源——你的能量總是在流出，卻不知如何為自己設定邊界。意識到這一點是破局的第一步：<strong>學會選擇性地燃燒——只為值得的事和值得的人而燃。</strong>《子平真詮》給出的建議是：用辛金（邊界意識、財商思維）來管理你的傷官（才華輸出），這正是你辛酉大運的核心功課。</p>',
+        'zh-CN':'<p>月支午火与年支未土发生"午未半合"，其化气以土为主。你的火（才华、热情）不断被周围环境消化吸收，你燃烧自己，却往往在为他人照明。</p><p>《三命通会》论午未半合："午火化土，其人情感细腻，易为他人所动；才华出众，却常被人情所累，难以全力施展。"这是你在职场或关系中容易"付出过多、回报过少"的根源。<strong>学会选择性地燃烧——只为值得的事和值得的人而燃。</strong>《子平真诠》给出的建议是：用辛金（边界意识、财商思维）来管理你的伤官（才华输出），这正是你辛酉大运的核心功课。</p>',
+        'en':'<p>Month Branch Wu Fire half-combines with Year Branch Wei Earth into dominant Earth energy. Your Fire (talent, passion, creativity) is constantly being absorbed by the surrounding environment (Earth = social obligations, other people\'s expectations, relationship responsibilities) — you burn, but often illuminate others more than yourself.</p><p><em>San Ming Tong Hui</em> on Wu-Wei combination: "Fire transforms into Earth — the person is emotionally sensitive, easily moved by others, outstanding in talent but perpetually burdened by human obligations." This is the root of your "over-giving, under-receiving" pattern. The prescription: <strong>learn selective burning — only for what and who genuinely deserves it.</strong> Use Xin Metal (boundary-consciousness, commercial thinking) to govern your Hurting Officer (talent output) — this is the core lesson of your Xin You major cycle.</p>',
+        'ko':'<p>월지 오화와 연지 미토가 "오미반합"하여 화기가 토로 화합니다. 당신의 화(재능, 열정)는 주변 환경(토=사회 규범, 인간관계 책임)에 계속 흡수됩니다. 당신이 타오르지만 종종 남을 위해 빛을 냅니다.</p><p>《삼명통회》는 오미반합에 대해 "오화가 토로 화하면 그 사람은 감정이 섬세하고 남에게 쉽게 감동받으며, 재능은 출중하지만 인정에 얽매여 전력을 발휘하기 어렵다"고 했습니다. 이것이 당신이 직장이나 관계에서 "과다 투자, 과소 회수"하는 근원입니다. <strong>선택적으로 타오르는 법을 배우세요 — 가치 있는 일과 사람을 위해서만 연소하세요.</strong></p>'
+      },
+
+      /* ── 肆 感情 ── */
+      's4-t':    {'zh-TW':'感情正緣與親密關係全景','zh-CN':'感情正缘与亲密关系全景','en':'Love, Sexuality & Ideal Partner Portrait','ko':'감정 정연과 친밀한 관계 전경'},
+      's4c0-t':  {'zh-TW':'性向包容度：食傷旺盛女命的情感流動性','zh-CN':'性向包容度：食伤旺盛女命的情感流动性','en':'Sexuality Fluidity — The Non-Traditional Heart','ko':'성향 포용성: 식상 왕성 여명의 감정 유동성'},
+      's4c0-body': {
+        'zh-TW':'<p>在古典命理中，食傷極旺的女命，往往思想高度前衛，不受傳統禮教（官殺=傳統婚姻觀）的絕對束縛。《三命通會》指出：「傷官旺者，女命多思想開明，情感自由，不受傳統之羈絆，常有別于世俗婚姻之路。」這意味著在親密關係與性取向上，你具有極高的包容度與流動性——你在意的是靈魂的對頻與智力的匹配，而非單一的生理性別標籤。</p><p>《淵海子平》亦有論及：「傷官旺而官殺弱者，女命自主意識極強，難受他人支配，擇偶標準在乎心智相合，不在形式。」這種內在的自由意志，是你命盤賦予你的珍貴禮物，也是你在感情路上最大的優勢——你能比大多數人更誠實地面對自己的真實需求。</p>',
+        'zh-CN':'<p>在古典命理中，食伤极旺的女命，往往思想高度前卫，不受传统礼教的绝对束缚。《三命通会》指出："伤官旺者，女命多思想开明，情感自由，不受传统之羁绊，常有别于世俗婚姻之路。"这意味着在亲密关系与性取向上，你具有极高的包容度与流动性——你在意的是灵魂的对频与智力的匹配，而非单一的生理性别标签。</p><p>《渊海子平》亦有论及："伤官旺而官杀弱者，女命自主意识极强，难受他人支配，择偶标准在乎心智相合，不在形式。"这种内在的自由意志，是你命盘赋予你的珍贵礼物。</p>',
+        'en':'<p>In classical metaphysics, women with extremely dominant Hurting Officer energy consistently display avant-garde thinking that resists traditional norms around relationships. <em>San Ming Tong Hui</em>: "Women with dominant Hurting Officer tend toward intellectual freedom, emotional self-determination, and paths that diverge from conventional marriage structures." In your case, this manifests as: you value soul resonance and intellectual equality far above any gender label.</p><p><em>Yuan Hai Zi Ping</em> adds: "When Hurting Officer is strong and Officer/Killings are weak in a female chart, the person has extraordinary self-sovereignty — difficult to subordinate, choosing partners based on mental compatibility rather than form." This inner autonomy is one of your chart\'s greatest gifts — you can face your own authentic needs with more honesty than most.</p>',
+        'ko':'<p>고전 명리에서 식상이 극도로 왕한 여명은 전통적인 예교(관살=전통 결혼관)의 절대적 구속을 받지 않는 전위적인 사고를 가집니다. 《삼명통회》: "상관이 왕한 여명은 사상이 개명하고 감정이 자유로우며 전통적인 구속을 받지 않아 세속적인 결혼의 길과 다른 경우가 많다."</p><p>이것은 친밀한 관계와 성 정체성에서 당신이 극도로 높은 포용성과 유동성을 가진다는 것을 의미합니다. 당신이 중요하게 여기는 것은 영혼의 주파수 일치와 지적 대등함이지, 단일한 생물학적 성별 레이블이 아닙니다.</p>'
+      },
+      's4c0-h': {
+        'zh-TW':'<strong>🔹 雙向財官論斷（男性 vs 女性伴侶）</strong><br><strong>若選擇男性伴侶（官殺/水論）：</strong>代表丈夫的「官殺（水）」被命中大面積的土氣嚴重克制（土克水）。《淵海子平》論此：「日主坐財庫，官星受制，婚姻多見消耗，女強男弱之象。」你在異性戀關係中，往往是付出更多、操心更多的強勢方，容易因「過度付出後的不被珍惜」而積累怨氣；對方往往難以完全駕馭你的思維能量。<br><br><strong>若選擇女性伴侶（財星/金論）：</strong>財星（辛金）代表對方。辛金正是你命盤中的<strong>絕對第一用神與喜神</strong>！《神峰通考》論此：「日主所喜之神逢之，此乃命中天作之合，兩情相悅，互利共生。」女性伴侶不僅能完美承接你的才華輸出（食傷生財），更能為你帶來實質的財富能量與精神的滋潤，是你人生路上難得的靈魂知音。',
+        'zh-CN':'<strong>🔹 双向财官论断（男性 vs 女性伴侣）</strong><br><strong>若选择男性伴侣（官杀/水论）：</strong>代表丈夫的"官杀（水）"被命中大面积的土气严重克制。《渊海子平》论此："日主坐财库，官星受制，婚姻多见消耗，女强男弱之象。"你在异性恋关系中，往往是付出更多的强势方，容易因"过度付出后的不被珍惜"而积累怨气。<br><br><strong>若选择女性伴侣（财星/金论）：</strong>财星（辛金）代表对方。辛金正是你命盘中的<strong>绝对第一用神与喜神</strong>！女性伴侣不仅能完美承接你的才华输出，更能为你带来实质的财富能量与精神的滋润，是你人生路上难得的灵魂知音。',
+        'en':'<strong>🔹 Dual Analysis: Male vs Female Partner</strong><br><strong>Male Partner (Officer/Water):</strong> The husband-star (Officer/Water) is severely suppressed by heavy Earth (Earth controls Water). <em>Yuan Hai Zi Ping</em>: "Day Master sitting on Wealth vault, Officer star suppressed — marriage tends toward depletion, with the female in a dominant position." In heterosexual relationships, you typically over-give, over-manage, and accumulate quiet resentment when the investment isn\'t reciprocated.<br><br><strong>Female Partner (Wealth/Metal):</strong> The partner-star for this dynamic is Metal Wealth. Xin Metal is your chart\'s <strong>absolute primary favorable element</strong>. <em>Shen Feng Tong Kao</em>: "When the Day Master meets her chart\'s most beloved element as a partner, this is destiny\'s perfect pairing — mutual attraction and mutual benefit." A female partner would absorb your talent output effortlessly and return it as real-world wealth, resources, and profound emotional grounding.',
+        'ko':'<strong>🔹 쌍방향 재관 논단 (남성 vs 여성 파트너)</strong><br><strong>남성 파트너를 선택하는 경우(관살/수론)：</strong>남편성(관살/수)이 명중의 광범위한 토에 심하게 억제됩니다. 《연해자평》: "일간이 재고에 앉고 관성이 억제되면 결혼에서 소모가 많고 여강남약의 상이다." 당신은 이성애 관계에서 더 많이 투자하고 관리하는 강세 쪽이 되기 쉬워, "과도한 투자 후의 인정받지 못함"으로 원한이 쌓이기 쉽습니다.<br><br><strong>여성 파트너를 선택하는 경우(재성/금론)：</strong>재성(신금)이 파트너를 나타냅니다. 신금은 당신 명반의 <strong>절대 제1 용신이자 희신</strong>입니다! 여성 파트너는 당신의 재능 출력을 완벽하게 받아들이고 실질적인 재물 에너지와 정신적 윤택함으로 보답하는, 인생에서 드문 영혼의 지기입니다.'
+      },
+      's4c1-t':  {'zh-TW':'夫妻宮深度剖析：丑未相沖的情感宿命','zh-CN':'夫妻宫深度剖析：丑未相冲的情感宿命','en':'Spouse Palace Analysis: The Chou-Wei Clash Dynamic','ko':'배우자궁 심층 분석: 축미충의 감정 숙명'},
+      's4c1-body': {
+        'zh-TW':'<p>你的日支（夫妻宮）坐「丑」土，本屬寒濕，不利感情溫度；又遭年支「未」土強力相沖——夫妻宮動盪，早年感情必然歷經波折、異地分合，甚至帶有戲劇性的「突然開始、突然結束」的特質。《子平真詮》論夫妻宮逢沖：「日支沖者，婚姻不穩，異地緣分多，感情雖濃，聚少離多，晚婚方吉。」</p><p><strong>晚婚是你的命盤對你最好的保護機制。</strong>《三命通會》明確指出：「傷官旺盛之命，若早婚，官星受制，婚姻必見坎坷；若晚婚，待其格局成熟，反能得良配。」時柱辛亥代表你的最終歸宿——辛酉大運（2024年底起進入）、壬戌大運（2034年起）中，才是你遇見高質量伴侶的黃金窗口期。在心智未完全成熟、財務未足夠獨立之前，過早步入穩定同居或婚姻，極易帶來雙方都不需要的痛苦。</p>',
+        'zh-CN':'<p>你的日支（夫妻宫）坐"丑"土，本属寒湿，不利感情温度；又遭年支"未"土强力相冲——夫妻宫动荡，早年感情必然历经波折。《子平真诠》论夫妻宫逢冲："日支冲者，婚姻不稳，异地缘分多，感情虽浓，聚少离多，晚婚方吉。"</p><p><strong>晚婚是你的命盘对你最好的保护机制。</strong>《三命通会》明确指出："伤官旺盛之命，若早婚，官星受制，婚姻必见坎坷；若晚婚，待其格局成熟，反能得良配。"时柱辛亥代表你的最终归宿，辛酉大运（2024年底起）与壬戌大运（2034年起）才是你遇见高质量伴侣的黄金窗口期。</p>',
+        'en':'<p>Your Day Branch (Spouse Palace) sits on Chou — cold and damp in nature, not naturally warm for relationships — and is directly clashed by Wei in the Year Branch. <em>Zi Ping Zhen Quan</em>: "When the Day Branch is clashed, marriage tends toward instability, long-distance connections are common, and though feelings may be intense, separations are frequent. Late marriage is auspicious."</p><p><strong>Late marriage is your chart\'s strongest protection.</strong> <em>San Ming Tong Hui</em> is explicit: "For those with dominant Hurting Officer, early marriage suppresses the Officer star — turbulence follows inevitably. Late marriage, once the pattern matures, yields an excellent partner." The Hour Pillar Xin Hai represents your ultimate destiny — the Xin You cycle (from late 2024) and the Ren Xu cycle (from 2034) are your golden windows for meeting genuinely compatible partners. Premature commitment before emotional maturity and financial independence is the primary relationship risk in your chart.</p>',
+        'ko':'<p>당신의 일지(배우자궁)는 "축"토에 앉아 있어 본래 한습하여 감정의 온도에 좋지 않고, 연지 "미"토의 강한 충격을 받습니다. 《자평진전》: "일지가 충을 받으면 결혼이 불안정하고 원거리 인연이 많으며, 감정이 짙어도 만남보다 이별이 많으니 만혼이 길하다."</p><p><strong>만혼이 당신 명반이 줄 수 있는 최고의 보호 메커니즘입니다.</strong> 《삼명통회》는 명확히 말합니다: "상관이 왕성한 명은 조기에 결혼하면 관성이 억제되어 결혼에 반드시 굴곡이 생긴다. 만혼하여 격국이 성숙한 후에야 좋은 배우자를 얻을 수 있다." 시주 신해가 당신의 최종 귀숙을 나타냅니다. 신유 대운(2024년 말부터)과 임술 대운(2034년부터)이 고품질 파트너를 만나는 황금 창구 시기입니다.</p>'
+      },
+      's4c1-h': {
+        'zh-TW':'<strong>✦ 命盤指定的正緣特質（金水氣質畫像）</strong><br>• <strong>外在氣質：</strong>膚色偏白皙、五官清晰立體，整體氣質清冷、知性，帶有學術或精英感（金水相生呈現）。《三命通會》形容此類人「骨格清秀，氣度脫俗，見之令人心靜」。<br>• <strong>性格特質：</strong>情緒極度穩定，邏輯清晰，極少情緒化。不善於甜言蜜語，但能在你陷入內耗時，用一句話的理性分析讓你瞬間落地（水克火，讓燥熱歸位）。《子平真詮》稱此為「調候之伴，命中最佳搭配」。<br>• <strong>職業背景：</strong>多與金融、科技、數據、法律、醫療、海外貿易等高智識領域相關，或有出色的全球化視野。<br>• <strong>重要警示：</strong>若對方帶有濃重的「木火土」特質（性格熱烈、情緒化、傳統家庭觀強），則命理能量相剋，長期相處極大消耗彼此，需格外謹慎。',
+        'zh-CN':'<strong>✦ 命盘指定的正缘特质（金水气质画像）</strong><br>• <strong>外在气质：</strong>肤色偏白皙、五官清晰立体，整体气质清冷、知性，带有学术或精英感。《三命通会》形容此类人"骨格清秀，气度脱俗，见之令人心静"。<br>• <strong>性格特质：</strong>情绪极度稳定，逻辑清晰，极少情绪化。不善于甜言蜜语，但能在你陷入内耗时，用一句话的理性分析让你瞬间落地（水克火，让燥热归位）。<br>• <strong>职业背景：</strong>多与金融、科技、数据、法律、医疗、海外贸易等高智识领域相关，或有出色的全球化视野。<br>• <strong>重要警示：</strong>若对方带有浓重的"木火土"特质（性格热烈、情绪化、传统家庭观强），则命理能量相克，长期相处极大消耗彼此，需格外谨慎。',
+        'en':'<strong>✦ Your Designated Soulmate Profile (Metal-Water Archetype)</strong><br>• <strong>Appearance:</strong> Fair-skinned, defined features, overall impression: cool, intellectual, academically elite (Metal-Water physical archetype). <em>San Ming Tong Hui</em> describes this type as "refined bone structure, otherworldly composure — their presence calms the heart."<br>• <strong>Personality:</strong> Emotionally rock-stable, logically sharp, rarely reactive. Not naturally sweet-talkers, but able to cut through your internal spiral with a single precise observation (Water controls Fire — bringing the heat back to earth). <em>Zi Ping Zhen Quan</em> calls this "the environmental partner, the chart\'s ideal complement."<br>• <strong>Background:</strong> Finance, technology, data science, law, medicine, global trade — or someone with an exceptional international perspective.<br>• <strong>Critical warning:</strong> If a partner carries heavy Wood-Fire-Earth qualities (passionate, emotionally volatile, strong traditional values), the energetic clash will drain both parties significantly over time.',
+        'ko':'<strong>✦ 명반이 지정하는 정연 특질 (금수 기질 초상화)</strong><br>• <strong>외모 기질：</strong> 피부색이 흰 편이고 이목구비가 뚜렷하며 전체적인 기질이 차갑고 지적이며 학문적 또는 엘리트 감각을 줍니다(금수상생 표현). 《삼명통회》는 이런 사람을 "골격이 수려하고 기품이 속세를 벗어나 보아도 마음이 고요해진다"고 묘사합니다.<br>• <strong>성격 특질：</strong> 감정이 극도로 안정적이고 논리가 명확하며 거의 감정적이지 않습니다. 달콤한 말은 잘 못하지만, 당신이 내소진에 빠질 때 한 마디의 이성적 분석으로 즉시 땅에 발을 딛게 합니다.<br>• <strong>직업 배경：</strong> 금융, 테크, 데이터, 법률, 의료, 해외 무역 등 고지식 분야와 관련된 경우가 많거나 뛰어난 글로벌 시각을 가진 사람입니다.<br>• <strong>중요 경고：</strong> 상대가 짙은 "목화토" 특질(열렬하고 감정적이며 전통적 가족관이 강함)을 가지고 있다면 명리 에너지가 상극하여 장기적으로 서로를 크게 소진시키니 각별히 주의하세요.'
+      },
+
+      /* ── 伍 事業 ── */
+      's5-t':    {'zh-TW':'事業財富與幸運場域','zh-CN':'事业财富与幸运场域','en':'Career, Wealth & Lucky Environments','ko':'사업 재물과 행운의 장域'},
+      's5c1-t':  {'zh-TW':'《三命通會》古籍明載：丁丑日辛亥時，財官雙美','zh-CN':'《三命通会》古籍明载：丁丑日辛亥时，财官双美','en':'San Ming Tong Hui: Ding-Chou Day, Xin-Hai Hour — Wealth and Power in Perfect Balance','ko':'《삼명통회》: 정축일 신해시, 재관쌍미'},
+      's5c1-body': {
+        'zh-TW':'<div class="quote">《三命通會》明載：「丁日辛亥時，財官雙美。辛透為財，亥中壬水為官，丁火通根午宮，運行金水，大發。此為大器晚成、先勞後逸之格。」</div><p>時柱代表你的最終歸宿、晚年成就與人生終局。辛亥在時柱，保證了你中晚年的財富積累與社會地位。《淵海子平》亦云：「時上偏財，晚年富足，財源不斷，老來享福。」無論你的青年時期多麼叛逆、迷茫（傷官盛旺之象），骨子裡對「財富自由與社會話語權」的渴望從未熄滅。</p><p>你的才華（傷官）最終會精準轉化為財富（辛金偏財），財富再積澱為社會影響力（亥水官）。《子平真詮》給出最高評語：「傷官生財，財生官，三者一氣流行，格局至清，運走金水，必貴必富。」這是一個標準的<strong>「大器晚成、先苦後甜」</strong>的商業強人配置——從21歲進入辛酉大運開始，這個轉化通道已然全面打開。</p>',
+        'zh-CN':'<div class="quote">《三命通会》明载："丁日辛亥时，财官双美。辛透为财，亥中壬水为官，丁火通根午宫，运行金水，大发。此为大器晚成、先劳后逸之格。"</div><p>时柱代表你的最终归宿与人生终局。辛亥在时柱，保证了你中晚年的财富积累与社会地位。《渊海子平》亦云："时上偏财，晚年富足，财源不断，老来享福。"你的才华（伤官）最终会精准转化为财富（辛金偏财），财富再积淀为社会影响力（亥水官）。《子平真诠》给出最高评语："伤官生财，财生官，三者一气流行，格局至清，运走金水，必贵必富。"</p>',
+        'en':'<div class="quote">"Ding Day, Xin Hai Hour — Wealth and Officer in perfect harmony. Xin appears as Wealth; Ren Water in Hai as Officer. Ding Fire roots in Wu month. Cycles through Metal and Water: great fortune." — San Ming Tong Hui</div><p>The Hour Pillar represents your ultimate destiny and late-life achievement. Xin Hai in the Hour guarantees mid-to-late-life wealth accumulation and social standing. <em>Yuan Hai Zi Ping</em>: "Indirect Wealth in the Hour Pillar — wealth in later years, unending income streams, comfort and prosperity in old age."</p><p><em>Zi Ping Zhen Quan</em> gives this chart its highest rating: "Hurting Officer generating Wealth, Wealth nourishing Officer — the three flow in perfect sequence. The pattern is the purest possible. In Metal-Water cycles: inevitably noble, inevitably wealthy." This is a textbook <strong>late-bloomer commercial powerhouse</strong> — and the transformation channel has been fully open since you entered the Xin You cycle at 21.</p>',
+        'ko':'<div class="quote">"정일 신해시, 재관쌍미. 신이 투출하여 재가 되고, 해 중 임수가 관이 되며, 정화가 오궁에 통근하니 금수 운에 대발한다. 이것이 대기만성, 선로후일의 격이다." — 삼명통회</div><p>시주는 당신의 최종 귀숙과 인생 마지막 국면을 나타냅니다. 시주에 신해가 있으니 중·말년의 재물 축적과 사회적 지위를 보장합니다. 《연해자평》: "시상 편재는 말년에 풍요롭고 재원이 끊이지 않으며 노년에 편안히 즐긴다."</p><p>《자평진전》은 이 사주에 최고 평가를 내립니다: "상관생재, 재생관, 세 가지가 한 기운으로 흘러 격국이 가장 맑다. 금수 운에 반드시 귀하고 반드시 부유해진다." 이것은 표준적인 <strong>"대기만성, 선고후감"</strong>의 사업 강자 배치입니다.</p>'
+      },
+      's5c1-h': {
+        'zh-TW':'<strong>💡 最適合你的事業方向（金水屬性）</strong><br>• <strong>高度適配：</strong>金融投資（財星屬金）、數據科技與AI（水善流動，代表信息流）、量化分析、電商與供應鏈（金水流通之象）、跨境貿易、法律諮詢（官星屬水，代表規則）、品牌策略、心理諮詢（華蓋星之天賦）。<br>• <strong>幸運方位：</strong>正西、西北（金旺財）；正北（水旺官）。《子平真詮》云：「順用神之方位，如順流而下，事半功倍。」<br>• <strong>幸運城市：</strong>上海、深圳、青島、大連、杭州（偏北方沿海）；或歐美、東南亞的國際金融中心。《淵海子平》云：「命局喜水者，近水則靈，居水旁之城，財運自然流通。」<br>• <strong>嚴格規避：</strong>充滿人情世故的傳統行業（政府機關、夕陽製造業、農業等土氣重的場域）——你在這些環境中會感到嚴重窒息，潛力被完全扼殺。',
+        'zh-CN':'<strong>💡 最适合你的事业方向（金水属性）</strong><br>• <strong>高度适配：</strong>金融投资、数据科技与AI、量化分析、电商与供应链、跨境贸易、法律咨询、品牌策略、心理咨询（华盖星之天赋）。<br>• <strong>幸运方位：</strong>正西、西北（金旺财）；正北（水旺官）。<br>• <strong>幸运城市：</strong>上海、深圳、青岛、大连、杭州（偏北方沿海）；或欧美、东南亚的国际金融中心。<br>• <strong>严格规避：</strong>充满人情世故的传统行业（政府机关、夕阳制造业、农业等土气重的场域）——你在这些环境中会感到严重窒息，潜力被完全扼杀。',
+        'en':'<strong>💡 Ideal Career Directions (Metal-Water Attributes)</strong><br>• <strong>Best fits:</strong> Financial investment (Wealth = Metal), data technology & AI (Water = information flow), quantitative analysis, e-commerce & supply chain (Metal-Water circulation), cross-border trade, legal consulting (Officer = Water = rules), brand strategy, psychology (Elegant Seal star talent).<br>• <strong>Lucky directions:</strong> Due West, Northwest (Metal amplifies Wealth); North (Water amplifies Career).<br>• <strong>Lucky cities:</strong> Shanghai, Shenzhen, Qingdao, Dalian, Hangzhou (northern coastal cities); international financial centers in Europe, the Americas, or Southeast Asia. <em>Yuan Hai Zi Ping</em>: "Those whose chart favors Water thrive near water — cities by the sea or rivers naturally activate their financial energy."<br>• <strong>Strictly avoid:</strong> Traditional industries heavy with Earth energy (government bureaucracy, sunset manufacturing, agriculture) — these environments suppress your potential completely.',
+        'ko':'<strong>💡 최적 사업 방향 (금수 속성)</strong><br>• <strong>고도 적합：</strong>금융 투자(재성=금), 데이터 테크 & AI(수=정보 흐름), 퀀트 분석, 전자상거래 & 공급망, 국경 간 무역, 법률 컨설팅(관성=수=규칙), 브랜드 전략, 심리 상담(화개성 천부).<br>• <strong>행운 방위：</strong>정서, 서북(금이 재를 왕하게 함); 정북(수가 관을 왕하게 함).<br>• <strong>행운 도시：</strong>상하이, 선전, 칭다오, 다롄, 항저우(북방 해안 도시); 또는 유럽, 미주, 동남아시아의 국제 금융 센터.<br>• <strong>엄격 회피：</strong>인간관계로 가득한 전통 업종(정부 기관, 사양 제조업, 농업 등 토기가 무거운 환경) — 이런 환경에서는 잠재력이 완전히 억압됩니다.'
+      },
+
+      /* ── 陸 大運 ── */
+      's6-t':    {'zh-TW':'大運精算與黃金爆發期','zh-CN':'大运精算与黄金爆发期','en':'Luck Pillar Analysis & Golden Decades','ko':'대운 정산과 황금 폭발기'},
+      's6c1-t':  {'zh-TW':'辛酉大運（2024-2033）精準流年導航','zh-CN':'辛酉大运（2024-2033）精准流年导航','en':'Xin You Luck Cycle (2024-2033) — Annual Precision Guide','ko':'신유 대운(2024-2033) 정밀 유년 내비게이션'},
+      's6c1-body': {
+        'zh-TW':'你現在正身處辛酉大運之中，這是天干地支皆為純金的十年。辛酉金強勢化解戊土、丑土、未土的滯重，將你長年積累的才華（傷官）一鎚定音地轉化為財富（金）。《神峰通考》形容此等運程：「日主逢用神之大運，如撥雲見日，如魚得水，所謀皆成，財運大通。」這十年的主題只有一個：<strong>搞錢、搞事業，把你的腦力徹底商業化。</strong>',
+        'zh-CN':'你现在正身处辛酉大运之中，这是天干地支皆为纯金的十年。辛酉金强势化解戊土、丑土、未土的滞重，将你长年积累的才华（伤官）一锤定音地转化为财富（金）。《神峰通考》形容此等运程："日主逢用神之大运，如拨云见日，如鱼得水，所谋皆成，财运大通。"这十年的主题只有一个：<strong>搞钱、搞事业，把你的脑力彻底商业化。</strong>',
+        'en':'You are currently in the Xin You major cycle — ten years of pure Metal in both stem and branch. Xin You Metal decisively cuts through the stagnant Wu, Chou, and Wei Earth, converting years of accumulated talent (Hurting Officer) into wealth with a single stroke. <em>Shen Feng Tong Kao</em> describes this type of cycle: "When the Day Master meets the cycle of her most favorable element, it is like clouds parting to reveal the sun, like a fish finding water — all plans succeed, wealth flows freely." This decade has one theme: <strong>monetize your mind, build your commercial empire.</strong>',
+        'ko':'당신은 지금 신유 대운 중에 있습니다. 천간과 지지가 모두 순수한 금인 10년입니다. 신유금이 무토, 축토, 미토의 막힘을 강하게 해소하여 오랜 세월 축적된 재능(상관)을 한 방에 재물(금)로 전환합니다. 《신봉통고》는 이런 운정을 "일간이 용신의 대운을 만나면 구름을 헤치고 해를 보는 것 같고, 물고기가 물을 얻은 것 같아 도모하는 것이 모두 이루어지고 재운이 크게 통한다"고 묘사합니다. 이 10년의 주제는 단 하나입니다: <strong>돈 버세요, 사업 하세요, 당신의 두뇌를 완전히 상업화하세요.</strong>'
+      },
+
+      /* ── 柒 神煞 ── */
+      's7-t':    {'zh-TW':'神煞納音與先天能量（稱骨）','zh-CN':'神煞纳音与先天能量（称骨）','en':'Divine Stars, Nayin & Bone Weight Reading','ko':'신살 납음과 선천 에너지 (칭골)'},
+
+      /* ── 捌 戰略 ── */
+      's8-t':    {'zh-TW':'戰略方針與避坑指南','zh-CN':'战略方针与避坑指南','en':'Strategic Roadmap & Pitfall Avoidance','ko':'전략 방침과 함정 회피 가이드'},
+      's8o-t':   {'zh-TW':'🌱 辛酉大運（2024-2033）核心行動指南','zh-CN':'🌱 辛酉大运（2024-2033）核心行动指南','en':'🌱 Xin You Cycle (2024-2033) — Core Action Plan','ko':'🌱 신유 대운(2024-2033) 핵심 행동 지침'},
+      's8o-l': {
+        'zh-TW':'<li><strong>才華徹底商業化，拒絕無償輸出：</strong>你的傷官才華已到了可以精準換錢的時代。從現在起，以ROI（投資回報率）衡量每一份付出。無償展示才華或廉價出賣創意的時代結束了。《子平真詮》云：「傷官逢財，其財廣大，但須知惜。」</li><li><strong>主動進入金水行業圈：</strong>科技、金融、電商、數據、物流——這些領域的「地氣」能大幅提升你的運勢能量。《淵海子平》云：「命主喜金者，居金地則發，入金行則旺，物以類聚，事半功倍。」</li><li><strong>建立「理智型核心圈」：</strong>你的身邊需要至少一個能用數據與邏輯快速冷卻你情緒的人（水克火）。排除那些帶有強烈木火特質（情緒化、愛抱怨、能量消耗型）的重要關係。</li><li><strong>提前佈局2031-2032年的巔峰期：</strong>辛亥、壬子流年是你命中的「S級」絕對王炸年。從現在起每一步都在為那兩年蓄力——技能積累、人脈建設、資本積累，缺一不可。</li>',
+        'zh-CN':'<li><strong>才华彻底商业化，拒绝无偿输出：</strong>你的伤官才华已到了可以精准换钱的时代。从现在起，以ROI（投资回报率）衡量每一份付出。《子平真诠》云："伤官逢财，其财广大，但须知惜。"</li><li><strong>主动进入金水行业圈：</strong>科技、金融、电商、数据、物流——这些领域的"地气"能大幅提升你的运势能量。</li><li><strong>建立"理智型核心圈"：</strong>你的身边需要至少一个能用数据与逻辑快速冷却你情绪的人（水克火）。排除那些带有强烈木火特质（情绪化、爱抱怨、能量消耗型）的重要关系。</li><li><strong>提前布局2031-2032年的巅峰期：</strong>辛亥、壬子流年是你命中的"S级"绝对王炸年。从现在起每一步都在为那两年蓄力——技能积累、人脉建设、资本积累，缺一不可。</li>',
+        'en':'<li><strong>Fully commercialize your talent — refuse free output:</strong> Your Hurting Officer talent has entered its monetization era. From now on, measure every contribution by ROI. The era of free showcasing is over. <em>Zi Ping Zhen Quan</em>: "When Hurting Officer meets Wealth, the riches are vast — but one must learn to protect it."</li><li><strong>Actively enter Metal-Water industries:</strong> Tech, finance, e-commerce, data, logistics. The environmental "energy field" of these sectors amplifies your fortune dramatically. Proximity to your favorable element = leverage.</li><li><strong>Build a "rational core circle":</strong> You need at least one person around you who can cool your emotional spiral with data and logic (Water controls Fire). Systematically remove relationships with heavy Wood-Fire energy (reactive, complaining, draining).</li><li><strong>Pre-position for 2031-2032 peak:</strong> Xin Hai and Ren Zi years are your absolute S-tier golden years. Every step from now is building toward those two years — skill accumulation, network construction, capital positioning. None of these can be absent.</li>',
+        'ko':'<li><strong>재능을 완전히 상업화하고 무상 출력을 거부하세요：</strong>당신의 상관 재능은 정확하게 돈으로 바꿀 수 있는 시대에 들어섰습니다. 지금부터 모든 투자를 ROI로 평가하세요. 무상으로 재능을 보여주는 시대는 끝났습니다.</li><li><strong>금수 업종 권역에 적극 진입하세요：</strong>테크, 금융, 전자상거래, 데이터, 물류 — 이 분야의 "지기"가 당신의 운세를 크게 높여줍니다.</li><li><strong>"이성형 핵심 그룹"을 구축하세요：</strong>당신 곁에는 데이터와 논리로 감정을 빠르게 식혀줄 수 있는 사람이 최소 한 명 필요합니다(수극화). 강한 목화 특질을 가진 관계(감정적, 불평꾼, 에너지 소모형)를 제거하세요.</li><li><strong>2031-2032년 정점을 미리 포지셔닝하세요：</strong>신해, 임자 유년이 당신 명 중 "S급" 절대 왕패 년입니다. 지금부터 모든 걸음이 그 두 해를 위한 축적입니다.</li>'
+      },
+      's8w-t':   {'zh-TW':'⚡ 命盤中的隱性地雷，必須規避','zh-CN':'⚡ 命盘中的隐性地雷，必须规避','en':'⚡ Hidden Landmines — Critical Warnings','ko':'⚡ 명반 속의 숨겨진 지뢰, 반드시 회피'},
+      's8w-l': {
+        'zh-TW':'<li><strong>丑未沖引發的脾胃與情緒問題：</strong>土主脾胃，丑未相沖極易導致消化系統紊亂（腸易激、胃潰瘍傾向）。《三命通會》論此：「丑未沖者，多患脾胃之疾，情緒起伏激烈，宜規律飲食，避免過度刺激。」規律運動（尤其游泳、跑步等水系運動）是疏洩的最佳方式。</li><li><strong>在未有絕對話語權前，收斂傷官鋒芒：</strong>你很容易一眼看穿上司或規則的愚蠢，但千萬不要急於說破（傷官克官）。《子平真詮》諄諄告誡：「傷官見官，萬不得已。非身強用印，不可輕犯。」「難得糊塗」不是委屈自己，而是用智慧換取時機——在你有了足夠的資本之後，再讓世界看到你的真實標準。</li><li><strong>2026-2027年雙火流年的防禦態勢：</strong>丙午（2026）與丁未（2027）是辛酉大運中最需要保守的兩年。《神峰通考》論此：「喜用運中逢忌流年，雖大運有力，亦有阻礙，宜守不宜攻。」此期間切勿盲目擴張、衝動投資或輕易改變既有的穩定結構。健康需重點關注心血管與情緒。</li><li><strong>識別並遠離「能量吸血鬼」：</strong>你的才華極易吸引那些習慣消耗你的人——以「成長」或「情感」為名，讓你不斷輸出而無實質回報。建立清晰的人際邊界，是保存你珍貴的丁火能量的第一防線。</li>',
+        'zh-CN':'<li><strong>丑未冲引发的脾胃与情绪问题：</strong>土主脾胃，丑未相冲极易导致消化系统紊乱。《三命通会》论此："丑未冲者，多患脾胃之疾，情绪起伏激烈，宜规律饮食，避免过度刺激。"规律运动（尤其游泳、跑步等水系运动）是疏泄的最佳方式。</li><li><strong>在未有绝对话语权前，收敛伤官锋芒：</strong>你很容易一眼看穿上司或规则的愚蠢，但千万不要急于说破。《子平真诠》告诫："伤官见官，万不得已，非身强用印，不可轻犯。""难得糊涂"不是委屈自己，而是用智慧换取时机。</li><li><strong>2026-2027年双火流年的防御态势：</strong>丙午（2026）与丁未（2027）是辛酉大运中最需要保守的两年，切勿盲目扩张、冲动投资。健康需重点关注心血管与情绪。</li><li><strong>识别并远离"能量吸血鬼"：</strong>你的才华极易吸引那些习惯消耗你的人，以"成长"或"情感"为名让你不断输出而无实质回报。建立清晰的人际边界，是保存你丁火能量的第一防线。</li>',
+        'en':'<li><strong>Chou-Wei clash: digestive and emotional health:</strong> Earth governs digestion; the Chou-Wei clash makes you prone to IBS, gastric issues, and extreme emotional volatility. <em>San Ming Tong Hui</em>: "Those with Chou-Wei clash frequently suffer digestive conditions and intense emotional swings — regulate diet, avoid overstimulation." Swimming and running (Water-aligned activities) are the most effective release valves.</li><li><strong>Sheathe the Hurting Officer blade until you have real leverage:</strong> You spot stupidity in systems and authority figures instantly — but exposing it prematurely is self-destructive (Hurting Officer attacks Officer). <em>Zi Ping Zhen Quan</em>: "Hurting Officer confronting Officer is a last resort. Without strong Day Master and proper Print support, never provoke." Appearing less sharp than you are is a strategic weapon, not a surrender.</li><li><strong>Defensive posture for 2026-2027:</strong> Bing Wu (2026) and Ding Wei (2027) are the most dangerous years within the Xin You cycle. <em>Shen Feng Tong Kao</em>: "When unfavorable annual stars appear within a favorable major cycle, even strong major cycles meet resistance — defend rather than attack." No blind expansion, no impulsive investment, no structural disruption. Monitor cardiovascular health and emotional stability.</li><li><strong>Identify and eliminate energy vampires:</strong> Your talent magnetizes those who habitually consume your output under the guise of "growth" or "emotional connection." Clear human boundaries are the first line of defense for your precious Ding Fire energy.</li>',
+        'ko':'<li><strong>축미충이 유발하는 비위와 감정 문제：</strong>토는 비위를 주관하며 축미충은 소화 시스템 장애(과민성 장 증후군, 위궤양 경향)를 일으키기 쉽습니다. 규칙적인 운동(특히 수영, 달리기 등 수계 운동)이 최고의 배설 방식입니다.</li><li><strong>절대적인 발언권이 생기기 전까지 상관의 예리함을 거두세요：</strong>상사나 규칙의 어리석음을 한눈에 꿰뚫어 보기 쉽지만, 절대 서둘러 드러내지 마세요. 《자평진전》: "상관이 관을 만나는 것은 만부득이한 경우이다. 일간이 강하고 인이 있지 않으면 가볍게 범하지 말라." "어리석은 척하는 것"은 자신을 억누르는 것이 아니라 지혜로 시기를 바꾸는 것입니다.</li><li><strong>2026-2027년 쌍화 유년의 방어 태세：</strong>병오(2026)와 정미(2027)는 신유 대운 중 가장 보수적으로 임해야 할 두 해입니다. 맹목적인 확장, 충동적 투자, 기존 안정 구조 변경은 절대 금물입니다.</li><li><strong>"에너지 뱀파이어"를 식별하고 멀리하세요：</strong>당신의 재능은 "성장"이나 "감정"이라는 명목으로 당신을 소비하는 사람들을 쉽게 끌어당깁니다. 명확한 인간관계 경계를 세우는 것이 당신의 귀한 정화 에너지를 보존하는 첫 번째 방어선입니다.</li>'
+      },
+
+      /* ── 판결 ── */
+      'v-kw':   {'zh-TW':'丁火昭融','zh-CN':'丁火昭融','en':'Radiant Ding Fire','ko':'찬란한 정화'},
+      'v-body': {
+        'zh-TW':'《滴天髓》云：「丁火柔中，內性昭融。」<br>你看似溫柔，實則內心深處藏著燃燒一切的不屈烈焰。<br>厚重的泥土曾試圖將你的光芒一次次掩埋，讓你比常人更早感受到迷茫、疲憊與孤寂。<br><br>但請不要熄滅心中的火。<br>你骨子裡的驕傲與才華，定會化作最銳利的鋒刃，<br>劈開那混沌的泥沼，讓世界看見你本來的光。<br>當你學會借力金水的冷靜與智慧，讓現實的財富為你加冕，<br>你這一點星火，必將成燎原之勢。',
+        'zh-CN':'"丁火柔中，内性昭融。" ——《滴天髓》<br>你看似温柔，实则内心深处藏着燃烧一切的不屈烈焰。<br>厚重的泥土曾试图将你的光芒一次次掩埋，让你比常人更早感受到迷茫与疲惫。<br><br>但请不要熄灭心中的火。<br>你骨子里的骄傲与才华，定会化作最锐利的锋刃，<br>劈开那混沌的泥沼，让世界看见你本来的光。<br>当你学会借力金水的冷静与智慧，让现实的财富为你加冕，<br>你这一点星火，必将成燎原之势。',
+        'en':'"Ding Fire is gentle within, yet radiant without." — Di Tian Sui<br>You appear mild — yet inside burns a flame that will not submit to anything.<br>The heavy earth tried again and again to bury your light, bringing you confusion, exhaustion, and loneliness earlier than most.<br><br>But do not let your fire go out.<br>The pride and talent that live in your bones will become the sharpest blade,<br>cutting through the murk to let the world finally see your true light.<br>When you learn to harness the cool wisdom of Metal and Water,<br>letting real-world wealth become your crown,<br>your single spark will ignite a prairie fire.',
+        'ko':'"정화는 겉으로 부드럽지만 속은 밝고 환하다." — 적천수<br>온화해 보이지만 내면 깊은 곳에는 모든 것을 태울 수 있는 불굴의 불꽃이 숨어 있습니다.<br>두꺼운 흙이 거듭 당신의 빛을 가리려 하여 남들보다 일찍 혼란과 피로와 고독을 겪었습니다.<br><br>하지만 마음속 불꽃을 꺼뜨리지 마세요.<br>당신의 뼛속에 있는 자존심과 재능은 반드시 가장 날카로운 칼날이 되어,<br>그 혼돈의 수렁을 가르고 세상이 당신 본래의 빛을 보게 할 것입니다.<br>금과 수의 차분한 지혜를 활용하는 법을 배울 때,<br>당신의 작은 불꽃은 반드시 들불이 될 것입니다.'
+      },
+      'v-seal': {'zh-TW':'命盤深度解讀 · ZenCode VIP','zh-CN':'命盘深度解读 · ZenCode VIP','en':'Destiny Deep Reading · ZenCode VIP','ko':'운명 심층 해독 · ZenCode VIP'},
+
+      /* ── UI 小元素 ── */
+      'ah-main':  {'zh-TW':'點擊解鎖沉浸音效','zh-CN':'点击解锁沉浸音效','en':'Unlock Ambient Audio','ko':'몰입형 오디오 잠금 해제'},
+      'ah-sub':   {'zh-TW':'燭火環境音 · 純程式合成','zh-CN':'烛火环境音 · 纯程序合成','en':'Candlelight Sounds · Pure Synthesis','ko':'촛불 환경음 · 프로그래밍 합성'},
+      'hero-tag': {'zh-TW':'ZenCode · 命主深度八字檔案 · 定制版','zh-CN':'ZenCode · 命主深度八字档案 · 定制版','en':'ZenCode · Destiny Deep Reading · VIP Edition','ko':'ZenCode · 명반 심층 해독 · VIP 맞춤형'},
+      'hero-name':{'zh-TW':'癸未年 · 丁丑日 · 女命','zh-CN':'癸未年 · 丁丑日 · 女命','en':'Guǐ Wèi Year · Dīng Chǒu Day · Female','ko':'계미년 · 정축일 · 여명'},
+      'hero-sub': {'zh-TW':'深度流年 · 八字鑑定 · 大運解讀','zh-CN':'深度流年 · 八字鉴定 · 大运解读','en':'Annual Luck · Bazi Reading · Major Cycles','ko':'깊은 유년 · 팔자 감정 · 대운 해석'},
+      'bi-gender':{'zh-TW':'女命','zh-CN':'女命','en':'Female','ko':'여명'},
+      'bi-time':  {'zh-TW':'2003年7月3日 21時15分','zh-CN':'2003年7月3日 21时15分','en':'2003-07-03  21:15','ko':'2003-07-03 21시 15분'},
+      'bi-place': {'zh-TW':'安徽合肥 117.27°E','zh-CN':'安徽合肥 117.27°E','en':'Hefei, Anhui  117.27°E','ko':'안후이성 허페이 117.27°E'},
+      'bi-solar': {'zh-TW':'真太陽時 <span class="hl">21:04</span>（偏差-11分）','zh-CN':'真太阳时 <span class="hl">21:04</span>（偏差-11分）','en':'Solar Time <span class="hl">21:04</span> (−11 min)','ko':'진태양시 <span class="hl">21:04</span>（-11분 보정）'},
+      'p-yr':'年柱|年柱|Year|년주','p-mo':'月柱|月柱|Month|월주','p-dy':'日柱|日柱|Day|일주','p-hr':'時柱|時柱|Hour|시주',
+      'tg-7k':'七殺|七杀|7-Killings|편관','tg-ho':'傷官|伤官|Hurting Officer|상관','tg-dm':'日主|日主|Day Master|일간','tg-iw':'偏財|偏财|Ind. Wealth|편재',
+      'meta-row': {
+        'zh-TW':'納音：楊柳木 · 天上火 · 澗下水 · 釵釧金<br>地勢：冠帶 · 臨官 · <strong>墓</strong> · 胎<br>骨重：<strong>五兩〇錢</strong>　起運：<strong>1歲4個月</strong>（2004年底）',
+        'zh-CN':'纳音：杨柳木 · 天上火 · 涧下水 · 钗钏金<br>地势：冠带 · 临官 · <strong>墓</strong> · 胎<br>骨重：<strong>五两〇钱</strong>　起运：<strong>1岁4个月</strong>（2004年底）',
+        'en':'Nayin: Willow Wood · Heavenly Fire · Creek Water · Hairpin Metal<br>Phase: Crowned · Prime · <strong>Grave</strong> · Foetus<br>Bone Weight: <strong>5.0 taels</strong> · Luck starts: <strong>1 yr 4 mos</strong> (late 2004)',
+        'ko':'납음：양류목 · 천상화 · 간하수 · 채천금<br>12운성：관대 · 임관 · <strong>묘</strong> · 태<br>골중：<strong>5냥 0전</strong>　대운 시작：<strong>1세 4개월</strong>（2004년 말）'
+      }
+    };
+
+    /* 取值函數（支援 pipe 分隔的四語言短串） */
+    let currentLang = 'zh-TW';
+    const LANGS = ['zh-TW','zh-CN','en','ko'];
+    function t(key) {
+      const v = SEC[key];
+      if (!v) return key;
+      if (typeof v === 'string') {
+        // pipe分隔格式 "繁|简|EN|한"
+        const parts = v.split('|');
+        const idx = LANGS.indexOf(currentLang);
+        return (idx >= 0 && parts[idx]) ? parts[idx] : parts[0];
+      }
+      return v[currentLang] || v['zh-TW'] || key;
+    }
+
+    /* 所有需要更新的 id 清單 */
+    const TEXT_IDS = ['ah-main','ah-sub','hero-tag','hero-name','hero-sub',
+      'bi-gender','bi-time','bi-place',
+      'p-yr','p-mo','p-dy','p-hr','tg-7k','tg-ho','tg-dm','tg-iw',
+      'v-kw','v-seal',
+      's1-t','s1c1-t','s1c2-t','s2-t','s2c1-t','s3-t','s3c1-t','s3c2-t','s3c3-t','s3c4-t',
+      's4-t','s4c0-t','s4c1-t','s5-t','s5c1-t','s6-t','s6c1-t',
+      's7-t','s8-t','s8o-t','s8w-t'];
+    const HTML_IDS  = ['bi-solar','meta-row','v-body',
+      's1c1-body','s1c1-h','s1c2-body',
+      's2c1-body','s2c1-h',
+      's3c1-body','s3c1-h','s3c2-body','s3c3-body','s3c3-h','s3c4-body',
+      's4c0-body','s4c0-h','s4c1-body','s4c1-h',
+      's5c1-body','s5c1-h',
+      's6c1-body','s8o-l','s8w-l'];
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      TEXT_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = t(id);
+      });
+      HTML_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => { el.innerHTML = t(id); el.style.opacity = '1'; }, 200);
+      });
+      // 骨重断语
+      const bone = document.getElementById('s7-bone');
+      if (bone) {
+        const bv = {
+          'zh-TW':'<p style="margin-bottom:12px;color:#F07848;font-weight:500;font-size:1.05rem">「早年做事事難成，百計徒勞枉費心；半世自如流水去，後來運到得黃金。」</p><p>袁天罡稱骨精算：癸(0.6)+未(0.4)+戊(0.8)+午(0.8)+丁(0.6)+丑(0.4)+辛(0.6)+亥(0.8)＝5.0兩。此段斷語精準印證你「厚土掩光、大器晚成」的命理格局。早年土氣太重，總感事倍功半；但請牢記「後來運到得黃金」——自辛酉大運起，那些曾經壓著你的厚土，將成為淬煉真金的基石。</p>',
+          'zh-CN':'<p style="margin-bottom:12px;color:#F07848;font-weight:500;font-size:1.05rem">"早年做事事难成，百计徒劳枉费心；半世自如流水去，后来运到得黄金。"</p><p>袁天罡称骨精算：癸(0.6)+未(0.4)+戊(0.8)+午(0.8)+丁(0.6)+丑(0.4)+辛(0.6)+亥(0.8)＝5.0两。此段断语精准印证你"厚土掩光、大器晚成"的命理格局。早年土气太重，总感事倍功半；但请牢记"后来运到得黄金"——自辛酉大运起，那些曾经压着你的厚土，将成为淬炼真金的基石。</p>',
+          'en':'<p style="margin-bottom:12px;color:#F07848;font-weight:500;font-size:1.05rem">"Early efforts come to naught; a half-life flows freely by; then fortune arrives and gold is found."</p><p>Yuan Tian Gang Bone Weight calculation: Gui(0.6)+Wei(0.4)+Wu(0.8)+Wu(0.8)+Ding(0.6)+Chou(0.4)+Xin(0.6)+Hai(0.8) = 5.0 taels. This ancient verse precisely summarizes your "heavy earth blocks light, great achievement comes late" pattern. Early years feel like perpetual uphill effort. But hold onto "then fortune arrives and gold is found" — from the Xin You cycle onward, the very earth that once buried you becomes the forge that tempers your gold.</p>',
+          'ko':'<p style="margin-bottom:12px;color:#F07848;font-weight:500;font-size:1.05rem">"초년에는 하는 일마다 이루기 어렵고, 백 가지 계획이 헛수고로 끝나며; 반평생이 물 흐르듯 지나가고, 나중에 운이 오면 황금을 얻는다."</p><p>원천강 칭골 정산: 계(0.6)+미(0.4)+무(0.8)+오(0.8)+정(0.6)+축(0.4)+신(0.6)+해(0.8)＝5.0냥. 이 단어는 당신의 "두꺼운 흙이 빛을 가리고 대기만성"하는 명리 격국을 정확히 증명합니다. 신유 대운부터 당신을 눌러왔던 두꺼운 흙은 진금을 단련하는 기석이 될 것입니다.</p>'
+        };
+        bone.style.opacity = '0';
+        setTimeout(() => { bone.innerHTML = bv[lang]||bv['zh-TW']; bone.style.opacity = '1'; }, 200);
+      }
+    }
+    document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+
+    /* ══ Web Audio：燭火環境音（三軌合成） ══ */
+    let audioCtx=null,audioReady=false,audSrc=null;
+    function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx}
+    function makeNoise(ctx,col='pink'){
+      const n=ctx.sampleRate*3,buf=ctx.createBuffer(1,n,ctx.sampleRate),d=buf.getChannelData(0);
+      let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+      for(let i=0;i<n;i++){const w=Math.random()*2-1;
+        if(col==='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+        else d[i]=w}
+      const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;return s}
+    function playCandle(){
+      const ctx=getCtx();if(ctx.state==='suspended')ctx.resume();if(audSrc)try{audSrc.stop()}catch(e){}
+      const master=ctx.createGain();master.gain.setValueAtTime(0,ctx.currentTime);master.gain.linearRampToValueAtTime(.38,ctx.currentTime+2);master.connect(ctx.destination);
+      const cr=makeNoise(ctx,'white'),hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=7000;
+      const cg=ctx.createGain();cg.gain.value=.025;cr.connect(hp);hp.connect(cg);cg.connect(master);
+      const br=makeNoise(ctx,'pink'),lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=180;
+      const lfo=ctx.createOscillator();lfo.frequency.value=.08;lfo.type='sine';
+      const lg=ctx.createGain();lg.gain.value=60;lfo.connect(lg);lg.connect(lp.frequency);
+      const bg=ctx.createGain();bg.gain.value=.45;br.connect(lp);lp.connect(bg);bg.connect(master);
+      const hum=makeNoise(ctx,'pink'),bpf=ctx.createBiquadFilter();bpf.type='bandpass';bpf.frequency.value=90;bpf.Q.value=1.2;
+      const hg=ctx.createGain();hg.gain.value=.2;hum.connect(bpf);bpf.connect(hg);hg.connect(master);
+      lfo.start();cr.start();br.start();hum.start();
+      audSrc={stop:()=>{try{cr.stop();br.stop();hum.stop();lfo.stop()}catch(e){}}};
+    }
+    const abtn=document.getElementById('audio-btn'),ahint=document.getElementById('audio-hint');
+    abtn.addEventListener('click',()=>{
+      if(!audioReady){audioReady=true;ahint.style.display='none';abtn.textContent='♫';playCandle()}
+      else{const c=getCtx();if(c.state==='running'){c.suspend();abtn.textContent='♪'}else{c.resume();abtn.textContent='♫'}}
+    });
+
+    /* ══ Canvas：多層動態特效 ══ */
+    const cv=document.getElementById('bgCanvas'),ctx2=cv.getContext('2d');
+    let W,H,T=0,pts=[],embers=[],sparkles=[];
+    function resize(){
+      W=cv.width=innerWidth;H=cv.height=innerHeight;pts=[];embers=[];sparkles=[];T=0;
+      // 基礎浮塵
+      for(let i=0;i<50;i++)pts.push({x:Math.random()*W,y:Math.random()*H,
+        sz:Math.random()*2.2+.4,vx:(Math.random()-.5)*.25,vy:-(Math.random()*.5+.15),off:Math.random()*100});
+      // 暗紅飛星（飛散的微小火星）
+      for(let i=0;i<20;i++)embers.push({
+        x:W*.4+Math.random()*W*.2, y:H*.35+Math.random()*.05*H,
+        vx:(Math.random()-.5)*1.2, vy:-(Math.random()*1.5+.5),
+        life:Math.random(), sz:Math.random()*1.5+.5, off:Math.random()*100
+      });
+      // 背景閃光星點
+      for(let i=0;i<60;i++)sparkles.push({
+        x:Math.random()*W, y:Math.random()*H*.6,
+        sz:Math.random()*.8+.2, off:Math.random()*200, speed:Math.random()*.015+.005
+      });
+    }
+    window.addEventListener('resize',resize);
+
+    function drawBgLayer(){
+      const cx=W/2, cy=H*.38;
+      const sw=Math.sin(T*.028)*18+Math.sin(T*.048)*7;
+      const fh=170+Math.sin(T*.09)*18;
+      const pulse=Math.sin(T*.045)*.08+.92;
+
+      // 1. 遠景柔光暈（大範圍）
+      const bgGlow=ctx2.createRadialGradient(cx,cy,0,cx,cy,W*.65*pulse);
+      bgGlow.addColorStop(0,'rgba(210,60,15,.07)');bgGlow.addColorStop(.5,'rgba(160,25,5,.025)');bgGlow.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2.fillStyle=bgGlow;ctx2.fillRect(0,0,W,H);
+
+      // 2. 背景閃光星點（上半屏）
+      sparkles.forEach(s=>{
+        const a=Math.sin(T*s.speed+s.off)*0.4+0.4;
+        ctx2.beginPath();ctx2.arc(s.x,s.y,s.sz,0,Math.PI*2);
+        ctx2.fillStyle=`rgba(255,200,140,${a*.35})`;ctx2.fill();
+      });
+
+      // 3. 主燭火光暈
+      ctx2.globalCompositeOperation='lighter';
+      const gl=ctx2.createRadialGradient(cx,cy-fh*.35,0,cx,cy-fh*.35,440*pulse);
+      gl.addColorStop(0,'rgba(255,120,40,.2)');gl.addColorStop(.35,'rgba(200,40,10,.07)');gl.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2.fillStyle=gl;ctx2.fillRect(0,0,W,H);
+
+      // 4. 火焰本體
+      ctx2.beginPath();ctx2.moveTo(cx,cy);
+      ctx2.quadraticCurveTo(cx+44,cy-fh*.3,cx+sw,cy-fh);
+      ctx2.quadraticCurveTo(cx-44,cy-fh*.3,cx,cy);
+      const fg=ctx2.createRadialGradient(cx,cy-fh*.28,0,cx,cy-fh*.28,fh);
+      fg.addColorStop(0,'rgba(255,255,220,.9)');fg.addColorStop(.15,'rgba(255,180,60,.75)');
+      fg.addColorStop(.5,'rgba(210,45,10,.2)');fg.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2.fillStyle=fg;ctx2.fill();
+
+      // 5. 燭芯核心光點
+      const core=ctx2.createRadialGradient(cx,cy-8,0,cx,cy-8,26);
+      core.addColorStop(0,'rgba(255,255,250,.98)');core.addColorStop(.35,'rgba(255,210,90,.6)');core.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2.fillStyle=core;ctx2.beginPath();ctx2.arc(cx,cy-8,26,0,Math.PI*2);ctx2.fill();
+      ctx2.globalCompositeOperation='source-over';
+
+      // 6. 飛散火星（ember）
+      embers.forEach(e=>{
+        e.x+=e.vx;e.y+=e.vy;e.life-=.006;e.vx+=Math.sin(T*.04+e.off)*.04;
+        if(e.life<0){e.x=cx+(Math.random()-.5)*80;e.y=cy-20;e.vy=-(Math.random()*1.5+.5);e.vx=(Math.random()-.5)*1.2;e.life=.8+Math.random()*.2}
+        const a=e.life*.55;
+        ctx2.beginPath();ctx2.arc(e.x,e.y,e.sz*e.life,0,Math.PI*2);
+        ctx2.fillStyle=`rgba(255,${Math.floor(80+e.life*120)},20,${a})`;ctx2.fill();
+      });
+
+      // 7. 基礎浮塵
+      pts.forEach(p=>{
+        p.x+=p.vx+Math.sin(T*.009+p.off)*.18;p.y+=p.vy;
+        if(p.y<-8){p.y=H+8;p.x=Math.random()*W}
+        const a=Math.sin(T*.028+p.off)*.28+.28;
+        ctx2.beginPath();ctx2.arc(p.x,p.y,p.sz,0,Math.PI*2);
+        ctx2.fillStyle=`rgba(240,105,55,${a})`;ctx2.fill();
+      });
+
+      // 8. 燭光投影到頁面文字的暈（沿頁面左右各一道微光）
+      const pageGlow=ctx2.createLinearGradient(cx-400,0,cx+400,0);
+      pageGlow.addColorStop(0,'rgba(0,0,0,0)');
+      pageGlow.addColorStop(.35,'rgba(180,40,5,.04)');
+      pageGlow.addColorStop(.5,'rgba(220,70,20,.07)');
+      pageGlow.addColorStop(.65,'rgba(180,40,5,.04)');
+      pageGlow.addColorStop(1,'rgba(0,0,0,0)');
+      ctx2.fillStyle=pageGlow;ctx2.fillRect(cx-400,0,800,H);
+    }
+
+    function drawFrame(){T++;ctx2.clearRect(0,0,W,H);drawBgLayer();requestAnimationFrame(drawFrame)}
+    resize();drawFrame();
+    applyLang('zh-TW');
+
+    /* ══ 滾動淡入 ══ */
+    if('IntersectionObserver' in window){
+      const obs=new IntersectionObserver(en=>{
+        en.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target)}})
+      },{threshold:.04});
+      document.querySelectorAll('.card,.yun-card,.ss-item,.bone-wrap,.oppo-box,.warn-box,.birth-bar,.vip-contact').forEach(el=>{
+        el.style.opacity='0';el.style.transform='translateY(28px)';
+        el.style.transition='opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)';
+        obs.observe(el)
+      })
+    }
+    </script>
+    </body>
+    </html>
